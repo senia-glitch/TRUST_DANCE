@@ -11,7 +11,12 @@ async def lifespan(app):
     router = await start_infrastructure()
     try:
         await start_core(router=router, discover='app.scenarios')
-        expected = set('system.ready'.split(','))
+        expected = {
+            'system.ready', 'accounts.register', 'accounts.login', 'accounts.get_profile',
+            'accounts.update_profile', 'subscriptions.list_plans', 'subscriptions.get',
+            'subscriptions.checkout', 'projects.list', 'projects.create', 'projects.get',
+            'projects.update', 'projects.delete', 'reviews.list', 'reviews.create',
+        }
         if not expected.issubset(set(ScenarioRegistry.list_scenarios())):
             raise RuntimeError('Required scenarios were not discovered')
         yield

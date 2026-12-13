@@ -1,0 +1,20 @@
+# Single access policy: every participant has exactly one role.
+# An external scenario that is not listed for a role is forbidden.
+# guest — anonymous visitor; user — signed-in account (role is set by the server in the JWT).
+
+[roles.guest]
+scenarios = [
+  "system.health", "system.ready",
+  "auth.register", "auth.login",
+  "reviews.list", "plans.list",
+]
+
+[roles.user]
+scenarios = [
+  "system.health", "system.ready",
+  "auth.register", "auth.login",
+  "reviews.list", "reviews.create", "plans.list",
+  "profile.get", "profile.update",
+  "subscription.get", "subscription.checkout",
+  "projects.list", "projects.create", "projects.get", "projects.update", "projects.delete",
+]
