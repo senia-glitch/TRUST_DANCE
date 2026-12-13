@@ -12,7 +12,7 @@
 Нужен только Docker: [Docker Desktop](https://www.docker.com/products/docker-desktop/) на Windows и macOS или Docker Engine с Compose v2 на Linux.
 
 ```bash
-git clone <адрес этого репозитория> trustdans
+git clone https://github.com/senia-glitch/TRUST_DANCE.git trustdans
 cd trustdans
 docker compose up --build
 ```
