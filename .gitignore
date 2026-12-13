@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.vite/
+
+# Python / backend
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.tmp/
+*.log
+
+# Local secrets
+.env
+.env.local
+.infra.env
+.core-package.env
+
+# Large presentation binaries (kept locally, not in history)
+Презентация/
+*.rar

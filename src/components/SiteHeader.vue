@@ -1,0 +1,35 @@
+<script setup>
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const menuOpen = ref(false)
+watch(() => route.fullPath, () => { menuOpen.value = false })
+</script>
+
+<template>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <RouterLink class="brand" to="/" aria-label="TrustDans — главная">
+        <img class="brand__lockup" src="/images/brand-lockup.webp" alt="TrustDans" />
+      </RouterLink>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        :aria-expanded="menuOpen"
+        aria-label="Открыть меню"
+        @click="menuOpen = !menuOpen"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" :class="{ 'main-nav--open': menuOpen }" aria-label="Главная навигация">
+        <RouterLink class="nav-pill" to="/videos">Видео</RouterLink>
+        <RouterLink class="nav-pill" to="/about">О нас</RouterLink>
+        <RouterLink class="nav-pill" to="/reviews">Отзывы</RouterLink>
+        <RouterLink class="nav-pill nav-pill--login" to="/login">Вход / Регистрация</RouterLink>
+      </nav>
+    </div>
+  </header>
+</template>

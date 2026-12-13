@@ -1,0 +1,47 @@
+<script setup>
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { notify } from '../lib/ui'
+import { workspace } from '../lib/workspaceStore'
+
+const router = useRouter()
+const showPassword = ref(false)
+const form = reactive({ username: '', email: '', password: '', agree: false })
+
+function submitRegistration() {
+  workspace.profile.name = form.username
+  workspace.profile.email = form.email
+  window.localStorage.setItem('trustdans-demo-session', JSON.stringify({ username: form.username, email: form.email, signedInAt: new Date().toISOString() }))
+  notify(`Демо-аккаунт для ${form.username} создан локально.`)
+  router.push('/app')
+}
+</script>
+
+<template>
+  <main class="auth-page auth-page--register">
+    <div class="auth-page__photo" aria-hidden="true"></div>
+    <div class="auth-page__grain" aria-hidden="true"></div>
+    <div class="auth-layout auth-layout--register">
+      <section class="auth-form-panel auth-form-panel--register">
+        <RouterLink class="auth-brand auth-brand--mobile" to="/">Trust<span>Dans</span></RouterLink>
+        <div class="auth-form-heading"><p class="eyebrow">Ваше пространство для идей</p><h2>Регистрация</h2><p>Начните бесплатно — пробный период 14 дней</p></div>
+        <form class="auth-form" @submit.prevent="submitRegistration">
+          <label class="field-label">Имя пользователя<input v-model="form.username" required autocomplete="username" placeholder="Как к вам обращаться" /></label>
+          <label class="field-label">Электронная почта<input v-model="form.email" required type="email" autocomplete="email" placeholder="name@example.com" /></label>
+          <label class="field-label field-label--password">Пароль<input v-model="form.password" required minlength="8" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Не менее 8 символов" /><button type="button" :aria-label="showPassword ? 'Скрыть пароль' : 'Показать пароль'" @click="showPassword = !showPassword">{{ showPassword ? '◉' : '◎' }}</button></label>
+          <label class="auth-consent"><input v-model="form.agree" type="checkbox" required /><span>Я принимаю условия использования и политику конфиденциальности</span></label>
+          <button class="button button--primary button--full auth-submit" type="submit">Создать аккаунт <span>↗</span></button>
+        </form>
+        <div class="auth-social"><span>Или зарегистрируйтесь с помощью</span><div><button type="button" aria-label="Telegram" @click="notify('Социальная регистрация пока недоступна в демо-макете.')">✈</button><button type="button" aria-label="ВКонтакте" @click="notify('Социальная регистрация пока недоступна в демо-макете.')">ᴠк</button><button type="button" aria-label="Одноклассники" @click="notify('Социальная регистрация пока недоступна в демо-макете.')">◎</button></div></div>
+        <p class="auth-mobile-switch">Уже есть аккаунт? <RouterLink to="/login">Войти</RouterLink></p>
+      </section>
+      <section class="auth-welcome auth-welcome--register">
+        <RouterLink class="auth-brand" to="/">Trust<span>Dans</span></RouterLink>
+        <p class="eyebrow">С возвращением</p>
+        <h1>Рады, что<br />вы с нами</h1>
+        <p>Уже есть аккаунт?<br /><span>Продолжайте создавать.</span></p>
+        <RouterLink class="button button--outline" to="/login">Войти в аккаунт <span>↗</span></RouterLink>
+      </section>
+    </div>
+  </main>
+</template>
