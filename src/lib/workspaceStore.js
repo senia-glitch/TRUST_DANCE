@@ -1,20 +1,19 @@
 import { reactive, watch } from 'vue'
+import { api, clearToken } from './api'
 import { DEFAULT_DURATION_FRAMES, DEFAULT_FPS, normalizeTimeline } from './timeline'
 
+// Library catalogs and uploaded-media descriptions stay in this browser (files live in IndexedDB).
 const STORAGE_KEY = 'trustdans-studio-demo-v1'
+const SAVE_DELAY_MS = 700
 
 function createId(prefix = 'item') {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
 }
 
-function createProject(name = 'Новый проект') {
+function createProjectContent() {
   const actorA = createId('actor')
   const actorB = createId('actor')
   return {
-    id: createId('project'),
-    name,
-    createdAt: 'Только что',
-    updatedAt: 'Сохранён сейчас',
     view: '3d',
     scene: { type: 'Главная сцена', lighting: 'Тёплый свет', shadows: true, brightness: 68, fov: 60, width: 12, depth: 8, cameraX: 50, cameraY: 42, background: true },
     timeline: normalizeTimeline({
@@ -45,149 +44,337 @@ function createProject(name = 'Новый проект') {
   }
 }
 
-function initialState() {
-  const first = createProject('Постановка для выступления')
-  first.id = 'project-showcase'
-  first.createdAt = 'Сегодня, 10:42'
-  first.updatedAt = 'Сохранён 2 минуты назад'
-  const second = createProject('Танец для фестиваля')
-  second.id = 'project-festival'
-  second.createdAt = 'Вчера, 18:20'
-  second.updatedAt = 'Сохранён вчера'
+function defaultLibrary() {
   return {
-    profile: { name: 'Михаил Зубенко', email: 'mikhail@example.com', phone: '+7 900 123-45-67' },
-    subscription: { plan: 'Базовая версия', status: 'Пробный период', expires: 'ещё 14 дней', price: 400 },
-    projects: [first, second],
-    activeProjectId: first.id,
-    library: {
-      motions: [
-        { id: 'motion-arms', name: 'Руки вверх', duration: '00:05', category: 'Энергия', description: 'Название из макета; rig-файл движения не приложен.' },
-        { id: 'motion-turn', name: 'Разворот', duration: '00:04', category: 'Переходы', description: 'Название из макета; rig-файл движения не приложен.' },
-        { id: 'motion-jump', name: 'Прыжок', duration: '00:03', category: 'Энергия', description: 'Название из макета; rig-файл движения не приложен.' },
-        { id: 'motion-step', name: 'Шаг в сторону', duration: '00:06', category: 'Переходы', description: 'Название из макета; rig-файл движения не приложен.' },
-      ],
-      videos: [
-        { id: 'video-demo-1', name: 'Пробная запись 01', duration: '00:18', added: 'Сегодня', kind: 'Личная запись' },
-        { id: 'video-demo-2', name: 'Репетиция · фрагмент', duration: '00:32', added: 'Вчера', kind: 'Личная запись' },
-      ],
-      music: [
-        { id: 'music-1', name: 'Танцевальный этюд', artist: 'TrustDans library', duration: '02:48', category: 'Поп', bpm: 124 },
-        { id: 'music-2', name: 'Ритм города', artist: 'TrustDans library', duration: '03:12', category: 'Хип-хоп', bpm: 96 },
-        { id: 'music-3', name: 'Тихая сцена', artist: 'TrustDans library', duration: '02:21', category: 'Блюз', bpm: 78 },
-        { id: 'music-4', name: 'Импульс', artist: 'TrustDans library', duration: '03:04', category: 'Рок', bpm: 132 },
-      ],
-      models: [
-        { id: 'model-01', name: 'Модель_1', type: 'Женщина', referenceIndex: 0, description: 'Первая модель из приложенного каталога.' },
-        { id: 'model-02', name: 'Модель_2', type: 'Женщина', referenceIndex: 1, description: 'Вторая модель из приложенного каталога.' },
-        { id: 'model-03', name: 'Модель_3', type: 'Женщина', referenceIndex: 2, description: 'Третья модель из приложенного каталога.' },
-        { id: 'model-04', name: 'Модель_4', type: 'Женщина', referenceIndex: 3, description: 'Четвёртая модель из приложенного каталога.' },
-        { id: 'model-male-placeholder', name: 'Мужская модель', type: 'Мужчина', referenceIndex: null, description: 'Отдельный рендер модели не предоставлен.' },
-        { id: 'model-child-placeholder', name: 'Детская модель', type: 'Ребёнок', referenceIndex: null, description: 'Отдельный рендер модели не предоставлен.' },
-      ],
-    },
+    motions: [
+      { id: 'motion-arms', name: 'Руки вверх', duration: '00:05', category: 'Энергия', description: 'Название из макета; rig-файл движения не приложен.' },
+      { id: 'motion-turn', name: 'Разворот', duration: '00:04', category: 'Переходы', description: 'Название из макета; rig-файл движения не приложен.' },
+      { id: 'motion-jump', name: 'Прыжок', duration: '00:03', category: 'Энергия', description: 'Название из макета; rig-файл движения не приложен.' },
+      { id: 'motion-step', name: 'Шаг в сторону', duration: '00:06', category: 'Переходы', description: 'Название из макета; rig-файл движения не приложен.' },
+    ],
+    videos: [
+      { id: 'video-demo-1', name: 'Пробная запись 01', duration: '00:18', added: 'Сегодня', kind: 'Личная запись' },
+      { id: 'video-demo-2', name: 'Репетиция · фрагмент', duration: '00:32', added: 'Вчера', kind: 'Личная запись' },
+    ],
+    music: [
+      { id: 'music-1', name: 'Танцевальный этюд', artist: 'TrustDans library', duration: '02:48', category: 'Поп', bpm: 124 },
+      { id: 'music-2', name: 'Ритм города', artist: 'TrustDans library', duration: '03:12', category: 'Хип-хоп', bpm: 96 },
+      { id: 'music-3', name: 'Тихая сцена', artist: 'TrustDans library', duration: '02:21', category: 'Блюз', bpm: 78 },
+      { id: 'music-4', name: 'Импульс', artist: 'TrustDans library', duration: '03:04', category: 'Рок', bpm: 132 },
+    ],
+    models: [
+      { id: 'model-01', name: 'Модель_1', type: 'Женщина', referenceIndex: 0, description: 'Первая модель из приложенного каталога.' },
+      { id: 'model-02', name: 'Модель_2', type: 'Женщина', referenceIndex: 1, description: 'Вторая модель из приложенного каталога.' },
+      { id: 'model-03', name: 'Модель_3', type: 'Женщина', referenceIndex: 2, description: 'Третья модель из приложенного каталога.' },
+      { id: 'model-04', name: 'Модель_4', type: 'Женщина', referenceIndex: 3, description: 'Четвёртая модель из приложенного каталога.' },
+      { id: 'model-male-placeholder', name: 'Мужская модель', type: 'Мужчина', referenceIndex: null, description: 'Отдельный рендер модели не предоставлен.' },
+      { id: 'model-child-placeholder', name: 'Детская модель', type: 'Ребёнок', referenceIndex: null, description: 'Отдельный рендер модели не предоставлен.' },
+    ],
   }
 }
 
-function readState() {
-  const defaults = initialState()
-  if (typeof window === 'undefined') return defaults
+function readLibrary() {
+  const defaults = defaultLibrary()
+  if (typeof window === 'undefined') return { library: defaults, activeProjectId: '' }
   try {
     const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null')
-    if (!saved || !Array.isArray(saved.projects) || !saved.projects.length) return defaults
-    const savedProjects = saved.projects.map((item, index) => {
-      const template = createProject(item.name || `Проект ${index + 1}`)
-      const { frame, controlPoints, animations, layers, musicTrack, timeline, ...projectData } = item
-      const migratedTimeline = normalizeTimeline(timeline || {}, { frame, controlPoints, animations, layers, musicTrack })
-      const scene = { ...template.scene, ...item.scene }
-      delete scene.hints
-      const actors = Array.isArray(item.actors) ? item.actors.map((actor, actorIndex) => ({ ...template.actors[actorIndex % template.actors.length], ...actor })) : template.actors
-      const validModelIds = new Set(defaults.library.models.map((model) => model.id))
-      actors.forEach((actor, actorIndex) => {
-        const wasLegacyModel = ['model-woman', 'model-man', 'model-child'].includes(actor.modelId)
-        if (!validModelIds.has(actor.modelId)) actor.modelId = `model-0${(actorIndex % 4) + 1}`
-        if (wasLegacyModel) {
-          actor.modelId = `model-0${(actorIndex % 4) + 1}`
-          actor.type = 'Женщина'
-        }
-      })
-      if (migratedTimeline.audioTrack && !migratedTimeline.audioTrack.assetId) migratedTimeline.audioTrack = null
-      return {
-        ...template,
-        ...projectData,
-        scene,
-        timeline: migratedTimeline,
-        actors,
-        history: Array.isArray(item.history) ? item.history : template.history,
-      }
-    })
-    const library = { ...defaults.library, ...saved.library }
-    const defaultModels = new Map(defaults.library.models.map((model) => [model.id, model]))
+    if (!saved) return { library: defaults, activeProjectId: '' }
+    const library = { ...defaults, ...saved.library }
+    const defaultModels = new Map(defaults.models.map((model) => [model.id, model]))
     const oldSeedIds = new Set(['model-woman', 'model-man', 'model-child'])
     const savedModels = Array.isArray(saved.library?.models) ? saved.library.models : []
     const customModels = savedModels
       .filter((model) => !oldSeedIds.has(model.id) && !defaultModels.has(model.id))
       .map((model) => ({ ...model, referenceIndex: null, description: model.description || 'Пользовательская модель без исходного превью.' }))
-    library.models = [...defaults.library.models, ...customModels]
-    return {
-      ...defaults,
-      ...saved,
-      profile: { ...defaults.profile, ...saved.profile },
-      subscription: { ...defaults.subscription, ...saved.subscription },
-      library,
-      projects: savedProjects,
-    }
+    library.models = [...defaults.models, ...customModels]
+    return { library, activeProjectId: typeof saved.activeProjectId === 'string' ? saved.activeProjectId : '' }
   } catch {
-    return defaults
+    return { library: defaults, activeProjectId: '' }
   }
 }
 
-export const workspace = reactive(readState())
-let persistTimer
+function emptyAccount() {
+  return {
+    profile: { name: '', email: '', phone: '', username: '' },
+    subscription: { plan: '', status: '', expires: '', price: 0, code: '', planId: '', daysLeft: 0 },
+    projects: [],
+  }
+}
 
-function persist() {
+const stored = readLibrary()
+export const workspace = reactive({
+  ...emptyAccount(),
+  library: stored.library,
+  activeProjectId: stored.activeProjectId,
+  loaded: false,
+  saveState: 'saved',
+})
+
+function persistLibrary() {
   if (typeof window === 'undefined') return
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace))
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ library: workspace.library, activeProjectId: workspace.activeProjectId }))
   } catch {
-    // Local persistence is a convenience for this mock, not a requirement for the UI.
+    // The library cache is a convenience; the editor keeps working without it.
   }
 }
 
-function schedulePersist() {
+let libraryTimer
+watch(() => [workspace.library, workspace.activeProjectId], () => {
   if (typeof window === 'undefined') return
-  window.clearTimeout(persistTimer)
-  persistTimer = window.setTimeout(persist, 180)
+  window.clearTimeout(libraryTimer)
+  libraryTimer = window.setTimeout(persistLibrary, 180)
+}, { deep: true })
+
+// ---------- formatting ----------
+
+const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+
+function plural(count, one, few, many) {
+  const mod10 = count % 10
+  const mod100 = count % 100
+  if (mod10 === 1 && mod100 !== 11) return one
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few
+  return many
 }
 
-watch(workspace, schedulePersist, { deep: true })
-if (typeof window !== 'undefined') window.addEventListener('pagehide', persist)
+function savedLabel(isoDate) {
+  const date = new Date(isoDate)
+  const minutes = Math.round((Date.now() - date.getTime()) / 60000)
+  if (minutes < 1) return 'Сохранён только что'
+  if (minutes < 60) return `Сохранён ${minutes} ${plural(minutes, 'минуту', 'минуты', 'минут')} назад`
+  return `Сохранён ${dateFormat.format(date)}`
+}
+
+function applySubscription(data) {
+  workspace.subscription = {
+    plan: data.plan_title,
+    planId: data.plan,
+    status: data.status_title,
+    code: data.status,
+    price: data.price,
+    daysLeft: data.days_left,
+    expires: `${data.days_left} ${plural(data.days_left, 'день', 'дня', 'дней')}`,
+  }
+}
+
+function applyProfile(data) {
+  workspace.profile = { name: data.name, email: data.email, phone: data.phone, username: data.username }
+}
+
+// ---------- projects <-> server ----------
+
+function hydrateProject(item) {
+  const template = createProjectContent()
+  const data = item.data && typeof item.data === 'object' ? item.data : {}
+  const { frame, controlPoints, animations, layers, musicTrack, timeline, ...rest } = data
+  const migratedTimeline = normalizeTimeline(timeline || template.timeline, { frame, controlPoints, animations, layers, musicTrack })
+  if (migratedTimeline.audioTrack && !migratedTimeline.audioTrack.assetId) migratedTimeline.audioTrack = null
+  const scene = { ...template.scene, ...rest.scene }
+  delete scene.hints
+  const validModelIds = new Set(workspace.library.models.map((model) => model.id))
+  const actors = Array.isArray(rest.actors)
+    ? rest.actors.map((actor, index) => ({ ...template.actors[index % template.actors.length], ...actor }))
+    : template.actors
+  actors.forEach((actor, index) => {
+    if (!validModelIds.has(actor.modelId)) actor.modelId = `model-0${(index % 4) + 1}`
+  })
+  return {
+    id: String(item.id),
+    name: item.name,
+    createdAt: dateFormat.format(new Date(item.created_at)),
+    updatedAt: savedLabel(item.updated_at),
+    view: rest.view || '3d',
+    scene,
+    timeline: migratedTimeline,
+    actors,
+    note: typeof rest.note === 'string' ? rest.note : '',
+    history: Array.isArray(rest.history) ? rest.history : [],
+  }
+}
+
+function serializeProject(project) {
+  return {
+    name: project.name,
+    data: {
+      view: project.view,
+      scene: project.scene,
+      timeline: project.timeline,
+      actors: project.actors,
+      note: project.note,
+      history: project.history,
+    },
+  }
+}
+
+const lastSaved = new Map()
+const saving = new Map()
+let saveTimer
+let saveErrorShown = false
+let saveErrorHandler = null
+
+export function onSaveError(handler) {
+  saveErrorHandler = handler
+}
+
+function rememberSaved(project) {
+  lastSaved.set(project.id, JSON.stringify(serializeProject(project)))
+}
+
+function pendingProjects() {
+  return workspace.projects.filter((project) => lastSaved.get(project.id) !== JSON.stringify(serializeProject(project)))
+}
+
+async function saveProject(project) {
+  const snapshot = serializeProject(project)
+  const text = JSON.stringify(snapshot)
+  if (lastSaved.get(project.id) === text) return
+  const previous = saving.get(project.id) || Promise.resolve()
+  const current = previous.catch(() => {}).then(async () => {
+    if (lastSaved.get(project.id) === text) return
+    const saved = await api(`/projects/${project.id}`, { method: 'PUT', body: snapshot })
+    lastSaved.set(project.id, text)
+    project.updatedAt = savedLabel(saved.updated_at)
+  })
+  saving.set(project.id, current)
+  return current
+}
+
+async function flushProjects() {
+  const pending = pendingProjects()
+  if (!pending.length) {
+    workspace.saveState = 'saved'
+    return
+  }
+  workspace.saveState = 'saving'
+  try {
+    await Promise.all(pending.map(saveProject))
+    workspace.saveState = pendingProjects().length ? 'saving' : 'saved'
+    saveErrorShown = false
+  } catch (error) {
+    workspace.saveState = 'error'
+    if (error?.status === 404) {
+      // Project was removed elsewhere: stop trying to save it.
+      pending.forEach((project) => rememberSaved(project))
+    }
+    if (!saveErrorShown) {
+      saveErrorShown = true
+      saveErrorHandler?.(error?.message || 'Не удалось сохранить проект.')
+    }
+    scheduleSave(5000)
+  }
+}
+
+export async function saveNow() {
+  if (typeof window !== 'undefined') window.clearTimeout(saveTimer)
+  workspace.saveState = 'saving'
+  try {
+    await Promise.all(pendingProjects().map(saveProject))
+    workspace.saveState = 'saved'
+  } catch (error) {
+    workspace.saveState = 'error'
+    scheduleSave(5000)
+    throw error
+  }
+}
+
+function scheduleSave(delay = SAVE_DELAY_MS) {
+  if (typeof window === 'undefined') return
+  window.clearTimeout(saveTimer)
+  saveTimer = window.setTimeout(flushProjects, delay)
+}
+
+watch(() => workspace.projects, () => {
+  if (!workspace.loaded) return
+  if (pendingProjects().length) {
+    workspace.saveState = 'saving'
+    scheduleSave()
+  }
+}, { deep: true })
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => {
+    if (!workspace.loaded) return
+    pendingProjects().forEach((project) => {
+      api(`/projects/${project.id}`, { method: 'PUT', body: serializeProject(project), keepalive: true }).catch(() => {})
+    })
+  })
+}
+
+// ---------- account lifecycle ----------
+
+let loading = null
+
+export function loadAccount() {
+  if (workspace.loaded) return Promise.resolve()
+  if (!loading) {
+    loading = (async () => {
+      const [profile, subscription, projects] = await Promise.all([api('/me'), api('/subscription'), api('/projects')])
+      applyProfile(profile)
+      applySubscription(subscription)
+      workspace.projects = projects.items.map(hydrateProject)
+      workspace.projects.forEach(rememberSaved)
+      workspace.loaded = true
+      if (!workspace.projects.length) await addProject('Мой первый проект')
+      if (!getProject(workspace.activeProjectId)) workspace.activeProjectId = workspace.projects[0]?.id || ''
+    })().finally(() => {
+      loading = null
+    })
+  }
+  return loading
+}
+
+export function resetAccount() {
+  if (typeof window !== 'undefined') window.clearTimeout(saveTimer)
+  Object.assign(workspace, emptyAccount(), { loaded: false, saveState: 'saved' })
+  lastSaved.clear()
+  saving.clear()
+}
+
+export async function signOut() {
+  if (workspace.loaded) await flushProjects().catch(() => {})
+  clearToken()
+  resetAccount()
+}
+
+export async function updateProfile(changes) {
+  applyProfile(await api('/me', { method: 'PUT', body: changes }))
+}
+
+export async function checkout(plan, accountType) {
+  const result = await api('/subscription/checkout', { method: 'POST', body: { plan, account_type: accountType } })
+  applySubscription(result)
+  return result
+}
 
 export function getProject(id) {
-  return workspace.projects.find((project) => project.id === id)
+  return workspace.projects.find((project) => project.id === String(id))
 }
 
-export function addProject(name) {
-  const project = createProject(name.trim() || 'Новый проект')
+export async function addProject(name) {
+  const created = await api('/projects', {
+    method: 'POST',
+    body: { name: name.trim() || 'Новый проект', data: createProjectContent() },
+  })
+  const project = hydrateProject(created)
   workspace.projects.unshift(project)
+  rememberSaved(workspace.projects[0])
   workspace.activeProjectId = project.id
-  return project
+  return workspace.projects[0]
 }
 
-export function removeProject(id) {
-  workspace.projects = workspace.projects.filter((project) => project.id !== id)
-  if (workspace.activeProjectId === id) workspace.activeProjectId = workspace.projects[0]?.id || ''
-  if (!workspace.projects.length) {
-    const project = createProject('Мой первый проект')
-    workspace.projects.push(project)
-    workspace.activeProjectId = project.id
-  }
+export async function removeProject(id) {
+  await api(`/projects/${id}`, { method: 'DELETE' })
+  lastSaved.delete(String(id))
+  workspace.projects = workspace.projects.filter((project) => project.id !== String(id))
+  if (workspace.activeProjectId === String(id)) workspace.activeProjectId = workspace.projects[0]?.id || ''
+  if (!workspace.projects.length) await addProject('Мой первый проект')
 }
 
 export function addHistory(project, message) {
   if (!project) return
   project.history.unshift(message)
   project.history = project.history.slice(0, 12)
-  project.updatedAt = 'Сохранён только что'
 }
 
 export function createItemId(prefix = 'item') {

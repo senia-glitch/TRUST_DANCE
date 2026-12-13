@@ -13,6 +13,9 @@ import ReviewsPage from './pages/ReviewsPage.vue'
 import DashboardPage from './pages/DashboardPage.vue'
 import LibraryPage from './pages/LibraryPage.vue'
 import WorkspacePage from './pages/WorkspacePage.vue'
+import { isSignedIn } from './lib/api'
+import { loadAccount } from './lib/workspaceStore'
+import { notify } from './lib/ui'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -39,6 +42,20 @@ const router = createRouter({
     if (to.hash) return { el: to.hash, behavior: 'smooth' }
     return { top: 0, behavior: 'smooth' }
   },
+})
+
+router.beforeEach(async (to, from) => {
+  if (!to.meta.product) return true
+  if (!isSignedIn()) return { name: 'login', query: { redirect: to.fullPath } }
+  try {
+    await loadAccount()
+    return true
+  } catch (error) {
+    if (error?.status === 401) return { name: 'login', query: { redirect: to.fullPath } }
+    notify(error?.message || 'Не удалось загрузить кабинет.', 'error')
+    // On a first visit there is no previous page to stay on.
+    return from.matched.length ? false : { name: 'home' }
+  }
 })
 
 export default router

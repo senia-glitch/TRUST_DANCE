@@ -1,10 +1,15 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import DialogPanel from '../components/DialogPanel.vue'
+import { isSignedIn } from '../lib/api'
 import { notify } from '../lib/ui'
+import { checkout, loadAccount } from '../lib/workspaceStore'
 
 const route = useRoute()
+const router = useRouter()
+const submitting = ref(false)
+const activeUntil = ref('')
 const method = ref('card')
 const successOpen = ref(false)
 const form = reactive({
@@ -25,9 +30,30 @@ function formatCard(event) {
   form.cardNumber = digits.replace(/(.{4})/g, '$1 ').trim()
 }
 
-function submitOrder() {
-  successOpen.value = true
-  notify('Демо-заказ оформлен — платёж не отправлялся.')
+async function submitOrder() {
+  if (submitting.value) return
+  if (!isSignedIn()) {
+    notify('Войдите в аккаунт, чтобы оформить подписку.', 'error')
+    router.push({ name: 'login', query: { redirect: route.fullPath } })
+    return
+  }
+  submitting.value = true
+  try {
+    await loadAccount()
+    // Only the tariff choice is sent; card and address fields never leave the browser.
+    const result = await checkout(route.query.plan === 'advanced' ? 'advanced' : 'basic', route.query.type === 'business' ? 'business' : 'physical')
+    activeUntil.value = new Date(result.expires_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+    form.cardNumber = ''
+    form.expiry = ''
+    form.cvc = ''
+    successOpen.value = true
+    notify('Подписка оформлена — оплата не списывалась.')
+  } catch (error) {
+    if (error.status !== 401) notify(error.message, 'error')
+    else router.push({ name: 'login', query: { redirect: route.fullPath } })
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 
@@ -37,7 +63,7 @@ function submitOrder() {
       <RouterLink class="back-link" to="/plans">← Вернуться к тарифам</RouterLink>
       <p class="eyebrow">Последний шаг</p>
       <h1>Оформление подписки</h1>
-      <p>Проверьте выбранный тариф и заполните данные для демонстрационного оформления.</p>
+      <p>Проверьте выбранный тариф. Оплата пока не подключена: подписка активируется без списания средств.</p>
     </section>
 
     <section class="container checkout-card">
@@ -59,7 +85,7 @@ function submitOrder() {
               <label class="field-label">CVC / CVV<input v-model="form.cvc" required inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="4" /></label>
             </div>
           </template>
-          <div v-else class="paypal-message"><span class="paypal-symbol">P</span><p>Выбрано демо-оформление через PayPal. Переход на платёжную страницу не выполняется.</p></div>
+          <div v-else class="paypal-message"><span class="paypal-symbol">P</span><p>Оплата через PayPal пока не подключена: подписка активируется без перехода на платёжную страницу.</p></div>
         </div>
 
         <div class="checkout-section">
@@ -67,10 +93,10 @@ function submitOrder() {
           <label class="field-label">Имя и фамилия<input v-model="form.fullName" required autocomplete="name" placeholder="Как к вам обращаться" /></label>
           <label class="field-label">Страна или регион<input v-model="form.country" required autocomplete="country-name" placeholder="Например, Россия" /></label>
           <label class="field-label">Электронная почта<input v-model="form.email" required type="email" autocomplete="email" placeholder="name@example.com" /></label>
-          <p class="privacy-note">Никакие данные не отправляются на сервер и не сохраняются. Это только демонстрация интерфейса.</p>
+          <p class="privacy-note">Данные карты и адреса не отправляются на сервер и не сохраняются: на сервер уходит только выбранный тариф.</p>
         </div>
 
-        <button class="button button--primary button--full checkout-submit" type="submit">Подтвердить демо-заказ <span>↗</span></button>
+        <button class="button button--primary button--full checkout-submit" type="submit" :disabled="submitting">{{ submitting ? 'Оформляем…' : 'Подтвердить заказ' }} <span>↗</span></button>
       </form>
 
       <aside class="order-summary">
@@ -89,8 +115,8 @@ function submitOrder() {
   <DialogPanel v-model="successOpen" title="Готово!">
     <div class="success-state">
       <span class="success-state__icon">✓</span>
-      <p>Демо-заказ на тариф «{{ plan }}» оформлен. Реальная оплата не выполнялась.</p>
-      <RouterLink class="button button--primary button--full" to="/">На главную</RouterLink>
+      <p>Тариф «{{ plan }}» активен до {{ activeUntil }} Реальная оплата не выполнялась.</p>
+      <RouterLink class="button button--primary button--full" to="/app">В личный кабинет</RouterLink>
     </div>
   </DialogPanel>
 </template>

@@ -1,19 +1,34 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { api, setToken } from '../lib/api'
 import { notify } from '../lib/ui'
-import { workspace } from '../lib/workspaceStore'
+import { resetAccount } from '../lib/workspaceStore'
 
 const router = useRouter()
 const showPassword = ref(false)
+const submitting = ref(false)
 const form = reactive({ username: '', email: '', password: '', agree: false })
 
-function submitRegistration() {
-  workspace.profile.name = form.username
-  workspace.profile.email = form.email
-  window.localStorage.setItem('trustdans-demo-session', JSON.stringify({ username: form.username, email: form.email, signedInAt: new Date().toISOString() }))
-  notify(`Демо-аккаунт для ${form.username} создан локально.`)
-  router.push('/app')
+async function submitRegistration() {
+  if (submitting.value) return
+  submitting.value = true
+  try {
+    const session = await api('/auth/register', {
+      method: 'POST',
+      auth: false,
+      body: { username: form.username, email: form.email, password: form.password },
+    })
+    resetAccount()
+    setToken(session.access_token)
+    form.password = ''
+    notify(`Аккаунт создан. Добро пожаловать, ${session.user.name}!`)
+    router.push('/app')
+  } catch (error) {
+    notify(error.message, 'error')
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 
@@ -30,9 +45,9 @@ function submitRegistration() {
           <label class="field-label">Электронная почта<input v-model="form.email" required type="email" autocomplete="email" placeholder="name@example.com" /></label>
           <label class="field-label field-label--password">Пароль<input v-model="form.password" required minlength="8" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Не менее 8 символов" /><button type="button" :aria-label="showPassword ? 'Скрыть пароль' : 'Показать пароль'" @click="showPassword = !showPassword">{{ showPassword ? '◉' : '◎' }}</button></label>
           <label class="auth-consent"><input v-model="form.agree" type="checkbox" required /><span>Я принимаю условия использования и политику конфиденциальности</span></label>
-          <button class="button button--primary button--full auth-submit" type="submit">Создать аккаунт <span>↗</span></button>
+          <button class="button button--primary button--full auth-submit" type="submit" :disabled="submitting">{{ submitting ? 'Создаём…' : 'Создать аккаунт' }} <span>↗</span></button>
         </form>
-        <div class="auth-social"><span>Или зарегистрируйтесь с помощью</span><div><button type="button" aria-label="Telegram" @click="notify('Социальная регистрация пока недоступна в демо-макете.')">✈</button><button type="button" aria-label="ВКонтакте" @click="notify('Социальная регистрация пока недоступна в демо-макете.')">ᴠк</button><button type="button" aria-label="Одноклассники" @click="notify('Социальная регистрация пока недоступна в демо-макете.')">◎</button></div></div>
+        <div class="auth-social"><span>Или зарегистрируйтесь с помощью</span><div><button type="button" aria-label="Telegram" @click="notify('Регистрация через соцсети пока недоступна.')">✈</button><button type="button" aria-label="ВКонтакте" @click="notify('Регистрация через соцсети пока недоступна.')">ᴠк</button><button type="button" aria-label="Одноклассники" @click="notify('Регистрация через соцсети пока недоступна.')">◎</button></div></div>
         <p class="auth-mobile-switch">Уже есть аккаунт? <RouterLink to="/login">Войти</RouterLink></p>
       </section>
       <section class="auth-welcome auth-welcome--register">

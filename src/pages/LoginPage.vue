@@ -1,29 +1,49 @@
 <script setup>
 import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import DialogPanel from '../components/DialogPanel.vue'
+import { api, setToken } from '../lib/api'
 import { notify } from '../lib/ui'
+import { resetAccount } from '../lib/workspaceStore'
 
+const route = useRoute()
 const router = useRouter()
+const submitting = ref(false)
 const showPassword = ref(false)
 const forgotOpen = ref(false)
 const form = reactive({ username: '', password: '' })
 const forgotEmail = ref('')
 
-function submitLogin() {
-  window.localStorage.setItem('trustdans-demo-session', JSON.stringify({ username: form.username, signedInAt: new Date().toISOString() }))
-  notify(`Демо-вход выполнен. Добро пожаловать, ${form.username}!`)
-  router.push('/app')
+function redirectTarget() {
+  const target = route.query.redirect
+  return typeof target === 'string' && target.startsWith('/') && !target.startsWith('//') ? target : '/app'
+}
+
+async function submitLogin() {
+  if (submitting.value) return
+  submitting.value = true
+  try {
+    const session = await api('/auth/login', { method: 'POST', auth: false, body: { login: form.username, password: form.password } })
+    resetAccount()
+    setToken(session.access_token)
+    form.password = ''
+    notify(`Добро пожаловать, ${session.user.name}!`)
+    router.push(redirectTarget())
+  } catch (error) {
+    notify(error.message, 'error')
+  } finally {
+    submitting.value = false
+  }
 }
 
 function sendReset() {
   forgotOpen.value = false
   forgotEmail.value = ''
-  notify('Если бы сервер был подключён, инструкция пришла бы на вашу почту.')
+  notify('Восстановление пароля по почте пока не подключено. Обратитесь в поддержку TrustDans.', 'error')
 }
 
 function socialLogin(name) {
-  notify(`Вход через ${name} пока недоступен в демо-макете.`)
+  notify(`Вход через ${name} пока недоступен.`)
 }
 </script>
 
@@ -43,10 +63,10 @@ function socialLogin(name) {
       <section class="auth-form-panel">
         <div class="auth-form-heading"><p class="eyebrow">Рады видеть вас снова</p><h2>Вход в аккаунт</h2><p>Продолжите работу над постановкой</p></div>
         <form class="auth-form" @submit.prevent="submitLogin">
-          <label class="field-label">Имя пользователя<input v-model="form.username" required autocomplete="username" placeholder="Введите имя пользователя" /></label>
+          <label class="field-label">Имя пользователя или почта<input v-model="form.username" required autocomplete="username" placeholder="Введите имя пользователя или почту" /></label>
           <label class="field-label field-label--password">Пароль<input v-model="form.password" required :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Введите пароль" /><button type="button" :aria-label="showPassword ? 'Скрыть пароль' : 'Показать пароль'" @click="showPassword = !showPassword">{{ showPassword ? '◉' : '◎' }}</button></label>
           <button class="auth-forgot" type="button" @click="forgotOpen = true">Забыли пароль?</button>
-          <button class="button button--outline button--full auth-submit" type="submit">Войти</button>
+          <button class="button button--outline button--full auth-submit" type="submit" :disabled="submitting">{{ submitting ? 'Входим…' : 'Войти' }}</button>
         </form>
         <div class="auth-social"><span>Войти с помощью</span><div><button type="button" aria-label="Telegram" @click="socialLogin('Telegram')">✈</button><button type="button" aria-label="ВКонтакте" @click="socialLogin('ВКонтакте')">ᴠк</button><button type="button" aria-label="Одноклассники" @click="socialLogin('Одноклассники')">◎</button></div></div>
         <p class="auth-mobile-switch">Нет аккаунта? <RouterLink to="/register">Создать аккаунт</RouterLink></p>
@@ -56,7 +76,7 @@ function socialLogin(name) {
 
   <DialogPanel v-model="forgotOpen" title="Восстановление пароля">
     <form class="form-stack" @submit.prevent="sendReset">
-      <p class="modal-note">Укажите почту, привязанную к аккаунту. В этой версии запрос не отправляется на сервер.</p>
+      <p class="modal-note">Укажите почту, привязанную к аккаунту. Отправка писем для сброса пароля в этой версии ещё не подключена.</p>
       <label class="field-label">Электронная почта<input v-model="forgotEmail" required type="email" placeholder="name@example.com" /></label>
       <button class="button button--primary button--full" type="submit">Продолжить</button>
     </form>

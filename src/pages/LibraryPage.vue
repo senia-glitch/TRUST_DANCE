@@ -13,7 +13,7 @@ const route = useRoute()
 const kind = computed(() => ['motions', 'videos', 'music', 'models'].includes(route.params.kind) ? route.params.kind : 'motions')
 const metadata = {
   motions: { title: 'Моя библиотека движений', eyebrow: 'Ваши заготовки', description: 'Импортируйте координатные JSON-траектории. Встроенные строки — названия из макета без pose/rig-файлов.' },
-  videos: { title: 'Моя библиотека видео', eyebrow: 'Записи с устройства', description: 'Загружайте видео для захвата движений. Файлы остаются только в этой демо-сессии.' },
+  videos: { title: 'Моя библиотека видео', eyebrow: 'Записи с устройства', description: 'Загружайте видео для захвата движений. Файлы хранятся только в этом браузере.' },
   music: { title: 'Моя библиотека музыки', eyebrow: 'Ритм постановки', description: 'Загружайте аудиофайлы, фильтруйте библиотеку и размещайте дорожку на таймлайне. Названия без файла — только примеры.' },
   models: { title: 'Моя библиотека моделей', eyebrow: 'Состав сцены', description: 'Просматривайте модели и добавляйте выбранных танцоров в активный проект.' },
 }
@@ -308,7 +308,7 @@ onUnmounted(() => {
           </button>
           <button class="library-add-card" type="button" @click="triggerUpload"><span>↑</span><strong>Загрузить видео</strong><small>MP4, MOV или WebM · локально</small></button>
         </div>
-        <div class="library-note"><span>ⓘ</span>Видео выбирается на вашем устройстве. В этой версии имя файла сохраняется только в локальном демо-списке; отправки на сервер нет.</div>
+        <div class="library-note"><span>ⓘ</span>Видео выбирается на вашем устройстве. Файл и его название хранятся только в этом браузере и не отправляются на сервер.</div>
       </template>
 
       <template v-else-if="kind === 'music'">

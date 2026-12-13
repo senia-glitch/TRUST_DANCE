@@ -1,6 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { notify } from '../lib/ui'
+import { signOut, workspace } from '../lib/workspaceStore'
 
 const props = defineProps({
   studio: { type: Boolean, default: false },
@@ -16,18 +17,20 @@ const modes = [
   { id: 'settings', label: 'Сцена' },
 ]
 
-function logout() {
-  window.localStorage.removeItem('trustdans-demo-session')
-  notify('Вы вышли из демо-аккаунта.')
+async function logout() {
+  await signOut()
+  notify('Вы вышли из аккаунта.')
   router.push('/')
 }
+
+const saveLabels = { saved: 'Изменения сохранены', saving: 'Сохраняем…', error: 'Не сохранено — повторим' }
 </script>
 
 <template>
   <header class="product-header" :class="{ 'product-header--studio': props.studio }">
     <RouterLink class="product-brand" to="/app" aria-label="TrustDans — личный кабинет"><img class="product-brand__image" src="/images/brand-lockup.webp" alt="TrustDans" /></RouterLink>
     <div class="product-header__context">
-      <span class="demo-status"><i></i> Демо-пространство</span>
+      <span class="demo-status" :title="saveLabels[workspace.saveState]"><i></i> {{ props.studio ? saveLabels[workspace.saveState] : 'Рабочее пространство' }}</span>
       <template v-if="props.studio"><span class="product-header__divider">/</span><strong>{{ props.projectName }}</strong></template>
       <template v-else><span class="product-header__divider">/</span><span>Личный кабинет</span></template>
     </div>

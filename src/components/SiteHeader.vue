@@ -1,10 +1,15 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { isSignedIn } from '../lib/api'
 
 const route = useRoute()
 const menuOpen = ref(false)
-watch(() => route.fullPath, () => { menuOpen.value = false })
+const signedIn = ref(isSignedIn())
+watch(() => route.fullPath, () => {
+  menuOpen.value = false
+  signedIn.value = isSignedIn()
+})
 </script>
 
 <template>
@@ -28,7 +33,8 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
         <RouterLink class="nav-pill" to="/videos">Видео</RouterLink>
         <RouterLink class="nav-pill" to="/about">О нас</RouterLink>
         <RouterLink class="nav-pill" to="/reviews">Отзывы</RouterLink>
-        <RouterLink class="nav-pill nav-pill--login" to="/login">Вход / Регистрация</RouterLink>
+        <RouterLink v-if="signedIn" class="nav-pill nav-pill--login" to="/app">Личный кабинет</RouterLink>
+        <RouterLink v-else class="nav-pill nav-pill--login" to="/login">Вход / Регистрация</RouterLink>
       </nav>
     </div>
   </header>

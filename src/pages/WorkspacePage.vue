@@ -5,7 +5,7 @@ import ProductHeader from '../components/ProductHeader.vue'
 import SceneCanvas from '../components/SceneCanvas.vue'
 import TimelinePanel from '../components/TimelinePanel.vue'
 import DialogPanel from '../components/DialogPanel.vue'
-import { addHistory, createItemId, getProject, workspace } from '../lib/workspaceStore'
+import { addHistory, createItemId, getProject, saveNow, workspace } from '../lib/workspaceStore'
 import { applyMotionKeyframes, createClip, moveAudioTrack, moveClip, moveKeyframe, positionAtFrame, removeClip, removeKeyframe, rescaleFrameCount, trimAudioTrack, trimClip, upsertKeyframe } from '../lib/timeline'
 import { createLocalMediaUrl } from '../lib/localMediaStore'
 import { parseMotionFile } from '../lib/motionFormat'
@@ -344,9 +344,13 @@ function resetActorMotion() {
   addHistory(project.value, `Движение «${selectedActor.value.name}» сброшено`)
 }
 
-function saveProject() {
-  project.value.updatedAt = 'Сохранён только что'
-  notify('Проект сохранён локально в этом браузере.')
+async function saveProject() {
+  try {
+    await saveNow()
+    notify('Проект сохранён в вашем аккаунте.')
+  } catch (error) {
+    notify(error.message, 'error')
+  }
 }
 
 function exportProject() {
@@ -398,6 +402,7 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <template v-if="project">
   <div class="studio-app">
     <ProductHeader studio :project-name="project.name" v-model:active-mode="activeMode" />
     <main class="studio-main">
@@ -516,7 +521,7 @@ onUnmounted(() => {
           <template v-else>
             <div class="inspector-heading"><p class="eyebrow">Журнал проекта</p><h2>История</h2></div>
             <div class="project-history-list"><div v-for="(item, index) in project.history" :key="`${item}-${index}`"><span>{{ String(index + 1).padStart(2, '0') }}</span><p>{{ item }}</p></div></div>
-            <label class="studio-note-field">Заметки<textarea v-model="project.note" rows="4" placeholder="Текст сохраняется локально"></textarea></label>
+            <label class="studio-note-field">Заметки<textarea v-model="project.note" rows="4" placeholder="Заметка сохраняется вместе с проектом"></textarea></label>
             <div class="project-resource-card"><span>♫</span><div><small>АУДИОДОРОЖКА</small><strong>{{ timeline.audioTrack?.name || 'Не добавлена' }}</strong></div><button type="button" @click="addAudio">＋</button></div>
           </template>
         </aside>
@@ -544,4 +549,5 @@ onUnmounted(() => {
   <DialogPanel v-model="removeActorDialogOpen" title="Удалить объект со сцены?">
     <div class="form-stack"><p class="modal-note">«{{ actorToRemove?.name }}», его ключевые кадры и клипы будут удалены из проекта.</p><button class="button button--danger button--full" type="button" @click="removeActor">Удалить объект</button></div>
   </DialogPanel>
+  </template>
 </template>
