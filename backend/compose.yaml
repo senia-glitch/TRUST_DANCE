@@ -1,4 +1,4 @@
-name: trustdans
+name: trustdans-dev
 services:
   db:
     image: postgres:17@sha256:b60e90042aa6b8dbecd58e224b3e36114dbf8ad754465264c2476ad58a86e45c
@@ -51,3 +51,5 @@ services:
     command: ["python", "-m", "scripts.migrate", "--database", "${POSTGRES_DB:-trustdans}"]
 volumes:
   data:
+    # Keep the existing development data volume after the project rename.
+    name: trustdans_data

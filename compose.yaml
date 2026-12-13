@@ -1,0 +1,71 @@
+# Run the whole project:  docker compose up --build
+# Then open http://localhost:8090  (demo login: demo / demo12345)
+name: trustdans
+
+services:
+  # One-shot: creates the database password and JWT secret on first start and keeps them in a volume.
+  secrets:
+    image: postgres:17@sha256:b60e90042aa6b8dbecd58e224b3e36114dbf8ad754465264c2476ad58a86e45c
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -eu
+        for name in db_password jwt_secret; do
+          if [ ! -s "/secrets/$$name" ]; then
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "/secrets/$$name"
+          fi
+        done
+        chmod 444 /secrets/db_password /secrets/jwt_secret
+    volumes:
+      - secrets:/secrets
+    restart: "no"
+
+  db:
+    image: postgres:17@sha256:b60e90042aa6b8dbecd58e224b3e36114dbf8ad754465264c2476ad58a86e45c
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_USER: trustdans
+      POSTGRES_DB: trustdans
+      POSTGRES_PASSWORD_FILE: /run/trustdans-secrets/db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - secrets:/run/trustdans-secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trustdans -d trustdans"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: trustdans:local
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_USER: trustdans
+      POSTGRES_DB: trustdans
+      DB_HOST: db
+      DB_PORT: "5432"
+      CORE_ACCESS_TOKEN_MINUTES: "720"
+      DEMO_ACCOUNT: "${TRUSTDANS_DEMO:-1}"
+    volumes:
+      - secrets:/run/trustdans-secrets:ro
+    ports:
+      - "127.0.0.1:${TRUSTDANS_PORT:-8090}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      start_period: 20s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  secrets:

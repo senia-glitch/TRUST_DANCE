@@ -1,0 +1,162 @@
+{
+  "name": "Постановка для выступления",
+  "data": {
+    "view": "3d",
+    "scene": {
+      "type": "Главная сцена",
+      "lighting": "Тёплый свет",
+      "shadows": true,
+      "brightness": 68,
+      "fov": 60,
+      "width": 12,
+      "depth": 8,
+      "cameraX": 50,
+      "cameraY": 42,
+      "background": true
+    },
+    "timeline": {
+      "fps": 24,
+      "durationFrames": 120,
+      "currentFrame": 24,
+      "keyframes": [
+        {
+          "id": "key-demo-1",
+          "actorId": "actor-demo-1",
+          "frame": 0,
+          "x": 18,
+          "y": 62,
+          "easing": "linear"
+        },
+        {
+          "id": "key-demo-2",
+          "actorId": "actor-demo-1",
+          "frame": 20,
+          "x": 33,
+          "y": 43,
+          "easing": "linear"
+        },
+        {
+          "id": "key-demo-3",
+          "actorId": "actor-demo-1",
+          "frame": 42,
+          "x": 55,
+          "y": 66,
+          "easing": "linear"
+        },
+        {
+          "id": "key-demo-4",
+          "actorId": "actor-demo-1",
+          "frame": 68,
+          "x": 78,
+          "y": 37,
+          "easing": "linear"
+        },
+        {
+          "id": "key-demo-5",
+          "actorId": "actor-demo-2",
+          "frame": 0,
+          "x": 30,
+          "y": 74,
+          "easing": "linear"
+        },
+        {
+          "id": "key-demo-6",
+          "actorId": "actor-demo-2",
+          "frame": 40,
+          "x": 65,
+          "y": 72,
+          "easing": "linear"
+        },
+        {
+          "id": "key-demo-7",
+          "actorId": "actor-demo-3",
+          "frame": 0,
+          "x": 70,
+          "y": 30,
+          "easing": "linear"
+        },
+        {
+          "id": "key-demo-8",
+          "actorId": "actor-demo-3",
+          "frame": 60,
+          "x": 45,
+          "y": 40,
+          "easing": "linear"
+        }
+      ],
+      "clips": [
+        {
+          "id": "clip-demo-1",
+          "name": "Руки вверх",
+          "actorId": "actor-demo-1",
+          "layerId": "layer-demo-main",
+          "startFrame": 14,
+          "endFrame": 35
+        },
+        {
+          "id": "clip-demo-2",
+          "name": "Разворот",
+          "actorId": "actor-demo-2",
+          "layerId": "layer-demo-main",
+          "startFrame": 48,
+          "endFrame": 70
+        },
+        {
+          "id": "clip-demo-3",
+          "name": "Шаг в сторону",
+          "actorId": "actor-demo-3",
+          "layerId": "layer-demo-main",
+          "startFrame": 72,
+          "endFrame": 96
+        }
+      ],
+      "layers": [
+        {
+          "id": "layer-demo-main",
+          "name": "Основной слой"
+        }
+      ],
+      "audioTrack": null
+    },
+    "actors": [
+      {
+        "id": "actor-demo-1",
+        "modelId": "model-01",
+        "name": "Модель_1",
+        "type": "Женщина",
+        "x": 41,
+        "y": 49,
+        "color": "#35c29a",
+        "hidden": false,
+        "frozen": false
+      },
+      {
+        "id": "actor-demo-2",
+        "modelId": "model-02",
+        "name": "Модель_2",
+        "type": "Женщина",
+        "x": 63,
+        "y": 57,
+        "color": "#7974c9",
+        "hidden": false,
+        "frozen": false
+      },
+      {
+        "id": "actor-demo-3",
+        "modelId": "model-03",
+        "name": "Модель_3",
+        "type": "Женщина",
+        "x": 70,
+        "y": 30,
+        "color": "#e2a03f",
+        "hidden": false,
+        "frozen": false
+      }
+    ],
+    "note": "Проверить финальную смену рисунка на 00:08",
+    "history": [
+      "Добавлены три модели",
+      "Создана траектория движения"
+    ]
+  }
+}

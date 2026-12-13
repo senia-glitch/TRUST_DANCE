@@ -58,4 +58,6 @@ powershell -ExecutionPolicy Bypass -File run-dev.ps1
 
 ## Docker целиком
 
-`docker compose build app`, `docker compose run --rm migrate`, `docker compose up -d app --wait`; API будет на `127.0.0.1:8010`. `docker compose down` сохраняет данные в томе.
+Весь проект (собранный фронтенд + API + PostgreSQL) запускается из корня репозитория командой `docker compose up --build` и открывается на http://localhost:8090; подробности в корневом `README.md`. Образ собирает корневой `Dockerfile`. Порядок старта задаёт `docker/entrypoint.sh`: чтение секретов из тома → `scripts.migrate` → `scripts.seed_demo` (отдельный процесс) → сервер.
+
+`compose.yaml` в этой папке нужен только для разработки (Compose-проект `trustdans-dev`): PostgreSQL на `127.0.0.1:55433` с рабочей и тестовой БД.

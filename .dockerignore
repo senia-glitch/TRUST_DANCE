@@ -1,0 +1,25 @@
+.git
+.gitignore
+.gitattributes
+.claude
+.vite
+node_modules
+dist
+Презентация
+Референс frontend
+*.rar
+*.md
+!backend/README.md
+tests
+backend/.venv
+backend/venv
+backend/.env
+backend/.env.*
+!backend/.env.fastbase
+backend/.infra.env
+backend/.core-package.env
+backend/.quality
+backend/.pytest_cache
+backend/.github
+**/__pycache__
+**/*.pyc

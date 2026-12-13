@@ -20,3 +20,7 @@ __pycache__/
 # Large presentation binaries (kept locally, not in history)
 Презентация/
 *.rar
+
+# Local-only materials (not published)
+Референс frontend/
+.claude/
