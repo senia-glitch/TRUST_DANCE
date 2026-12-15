@@ -1,4 +1,5 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { isSignedIn } from '../lib/api'
@@ -16,7 +17,7 @@ watch(() => route.fullPath, () => {
   <header class="site-header">
     <div class="site-header__inner">
       <RouterLink class="brand" to="/" aria-label="TrustDans — главная">
-        <img class="brand__lockup" src="/images/brand-lockup.webp" alt="TrustDans" />
+        <img class="brand__lockup" :src="asset('/images/brand-lockup.webp')" alt="TrustDans" />
       </RouterLink>
 
       <button

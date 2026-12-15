@@ -1,4 +1,5 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppShell from '../components/AppShell.vue'
@@ -103,7 +104,7 @@ function confirmDelete() {
       <div class="project-card-grid">
         <article v-for="(project, index) in workspace.projects" :key="project.id" class="dashboard-project-card" @click="openProject(project)">
           <div class="dashboard-project-card__cover" :class="`dashboard-project-card__cover--${index % 3}`">
-            <img src="/images/references/scene-canvas.webp" alt="Пример рабочей сцены" />
+            <img :src="asset('/images/references/scene-canvas.webp')" alt="Пример рабочей сцены" />
             <span class="dashboard-project-card__tag">{{ project.scene.type }}</span>
             <button class="project-card-menu" type="button" aria-label="Удалить проект" @click.stop="askDelete(project)">···</button>
           </div>

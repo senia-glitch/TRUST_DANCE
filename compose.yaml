@@ -40,7 +40,11 @@ services:
     restart: unless-stopped
 
   app:
-    build: .
+    build:
+      context: .
+      args:
+        # Leave '/' for http://localhost:8090; see deploy/README.md for a sub-path behind nginx.
+        TRUSTDANS_BASE_PATH: "${TRUSTDANS_BASE_PATH:-/}"
     image: trustdans:local
     depends_on:
       secrets:

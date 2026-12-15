@@ -1,14 +1,15 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 import { computed, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import DialogPanel from '../components/DialogPanel.vue'
 import { notify } from '../lib/ui'
 
 const videos = [
-  { title: 'Танец в движении', category: 'Практика', time: '03:24', image: '/images/video-1.webp' },
-  { title: 'Постановка для сцены', category: 'Работа со сценой', time: '05:18', image: '/images/video-2.webp' },
-  { title: 'Синхронность команды', category: 'Практика', time: '04:02', image: '/images/video-3.webp' },
-  { title: 'Первый проект в TrustDans', category: 'Начало работы', time: '06:40', image: '/images/editor-animation.webp' },
+  { title: 'Танец в движении', category: 'Практика', time: '03:24', image: asset('/images/video-1.webp') },
+  { title: 'Постановка для сцены', category: 'Работа со сценой', time: '05:18', image: asset('/images/video-2.webp') },
+  { title: 'Синхронность команды', category: 'Практика', time: '04:02', image: asset('/images/video-3.webp') },
+  { title: 'Первый проект в TrustDans', category: 'Начало работы', time: '06:40', image: asset('/images/editor-animation.webp') },
 ]
 const activeVideo = ref(1)
 const visibleVideos = computed(() => [-1, 0, 1].map((offset) => {
@@ -55,7 +56,7 @@ function shiftReview(direction) {
   <main class="page page--home">
     <section class="home-hero">
       <div class="home-hero__photo" aria-hidden="true">
-        <img src="/images/hero-dance.webp" alt="" />
+        <img :src="asset('/images/hero-dance.webp')" alt="" />
       </div>
       <div class="home-hero__shade" aria-hidden="true"></div>
       <div class="container home-hero__content">
@@ -109,13 +110,13 @@ function shiftReview(direction) {
       </div>
       <div class="container plan-type-grid">
         <button class="plan-type-card" :class="{ 'plan-type-card--selected': selectedPlan === 'business' }" type="button" @click="selectedPlan = 'business'">
-          <img src="/images/video-1.webp" alt="Танцевальная команда на сцене" />
+          <img :src="asset('/images/video-1.webp')" alt="Танцевальная команда на сцене" />
           <span class="plan-type-card__shade"></span>
           <span class="plan-type-card__radio"></span>
           <span class="plan-type-card__text"><small>Для команды и организации</small><strong>Юридическое лицо</strong></span>
         </button>
         <button class="plan-type-card" :class="{ 'plan-type-card--selected': selectedPlan === 'physical' }" type="button" @click="selectedPlan = 'physical'">
-          <img src="/images/hero-dance.webp" alt="Танцор в красном свете" />
+          <img :src="asset('/images/hero-dance.webp')" alt="Танцор в красном свете" />
           <span class="plan-type-card__shade"></span>
           <span class="plan-type-card__radio"></span>
           <span class="plan-type-card__text"><small>Для личных проектов</small><strong>Физическое лицо</strong></span>
@@ -135,7 +136,7 @@ function shiftReview(direction) {
         </div>
         <div class="team-feature">
           <div class="team-feature__heading"><p class="eyebrow">Люди за проектом</p><h2>Команда</h2></div>
-          <div class="team-feature__portrait"><img src="/images/team-karolina.webp" alt="Каролина Катунева, UI/UX-дизайнер" /></div>
+          <div class="team-feature__portrait"><img :src="asset('/images/team-karolina.webp')" alt="Каролина Катунева, UI/UX-дизайнер" /></div>
           <div class="team-feature__caption"><strong>Каролина Катунева</strong><span>UI/UX-дизайнер сайта</span></div>
         </div>
       </div>

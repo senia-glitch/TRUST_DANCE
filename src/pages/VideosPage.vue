@@ -1,4 +1,5 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 import { computed, ref } from 'vue'
 import DialogPanel from '../components/DialogPanel.vue'
 import { notify } from '../lib/ui'
@@ -8,12 +9,12 @@ const activeCategory = ref('Все')
 const selectedVideo = ref(null)
 const videoDialog = ref(false)
 const lessons = [
-  { title: 'Первый проект в TrustDans', category: 'Начало работы', duration: '06:40', image: '/images/editor-animation.webp', description: 'Создайте проект и подготовьте пространство для постановки.' },
-  { title: 'Собираем команду на сцене', category: 'Работа со сценой', duration: '04:12', image: '/images/video-2.webp', description: 'Добавьте участников и задайте каждому место в композиции.' },
-  { title: 'Записываем движение', category: 'Захват движений', duration: '03:24', image: '/images/video-1.webp', description: 'Запишите движение камерой смартфона и сохраните его в библиотеку.' },
-  { title: 'Настраиваем траектории', category: 'Работа со сценой', duration: '05:18', image: '/images/video-3.webp', description: 'Синхронизируйте перемещения танцоров на временной шкале.' },
-  { title: 'Экспортируем постановку', category: 'Экспорт', duration: '02:58', image: '/images/hero-dance.webp', description: 'Подготовьте визуализацию, чтобы поделиться ею с командой.' },
-  { title: 'Переключаемся между 2D и 3D', category: 'Работа со сценой', duration: '03:46', image: '/images/editor-animation.webp', description: 'Рассмотрите танец сверху или с выбранного ракурса.' },
+  { title: 'Первый проект в TrustDans', category: 'Начало работы', duration: '06:40', image: asset('/images/editor-animation.webp'), description: 'Создайте проект и подготовьте пространство для постановки.' },
+  { title: 'Собираем команду на сцене', category: 'Работа со сценой', duration: '04:12', image: asset('/images/video-2.webp'), description: 'Добавьте участников и задайте каждому место в композиции.' },
+  { title: 'Записываем движение', category: 'Захват движений', duration: '03:24', image: asset('/images/video-1.webp'), description: 'Запишите движение камерой смартфона и сохраните его в библиотеку.' },
+  { title: 'Настраиваем траектории', category: 'Работа со сценой', duration: '05:18', image: asset('/images/video-3.webp'), description: 'Синхронизируйте перемещения танцоров на временной шкале.' },
+  { title: 'Экспортируем постановку', category: 'Экспорт', duration: '02:58', image: asset('/images/hero-dance.webp'), description: 'Подготовьте визуализацию, чтобы поделиться ею с командой.' },
+  { title: 'Переключаемся между 2D и 3D', category: 'Работа со сценой', duration: '03:46', image: asset('/images/editor-animation.webp'), description: 'Рассмотрите танец сверху или с выбранного ракурса.' },
 ]
 const filteredLessons = computed(() => activeCategory.value === 'Все' ? lessons : lessons.filter((lesson) => lesson.category === activeCategory.value))
 const featured = lessons.slice(0, 3)

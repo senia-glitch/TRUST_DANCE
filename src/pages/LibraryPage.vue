@@ -1,4 +1,5 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 import { computed, onUnmounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppShell from '../components/AppShell.vue'
@@ -290,7 +291,7 @@ onUnmounted(() => {
         <div class="library-content-head"><div><p class="eyebrow">{{ filteredItems.length }} сохранено</p><h2>Движения</h2></div><RouterLink class="quiet-button" :to="activeProject ? `/workspace/${activeProject.id}?mode=animation` : '/app'">Открыть редактор ↗</RouterLink></div>
         <div class="motion-library-grid">
           <article v-for="(motion, index) in filteredItems" :key="motion.id" class="motion-library-card">
-            <div class="motion-library-card__visual"><img src="/images/references/animation-canvas.webp" alt="Кадр редактора анимации из референса" /><span class="motion-duration">{{ motion.duration }}</span></div>
+            <div class="motion-library-card__visual"><img :src="asset('/images/references/animation-canvas.webp')" alt="Кадр редактора анимации из референса" /><span class="motion-duration">{{ motion.duration }}</span></div>
             <div class="motion-library-card__body"><div><span class="library-card-kicker">{{ motion.category || 'Моё движение' }}</span><h3>{{ motion.name }}</h3><p>{{ motion.description || 'Сохранённое движение для постановки.' }}</p></div><button class="icon-button" type="button" :aria-label="`Добавить ${motion.name} в проект`" @click="addMotionToProject(motion)">＋</button></div>
             <button class="button button--outline button--full" type="button" @click="addMotionToProject(motion)">{{ motion.keyframes?.length ? 'Применить траекторию' : 'Добавить клип-маркер' }}</button>
           </article>
@@ -302,7 +303,7 @@ onUnmounted(() => {
         <div class="library-content-head"><div><p class="eyebrow">{{ filteredItems.length }} видео</p><h2>Записи с устройства</h2></div><span class="library-status-note">Только вы видите свои файлы</span></div>
         <div class="video-library-grid">
           <button v-for="(video, index) in filteredItems" :key="video.id" class="video-library-card" type="button" @click="openVideo(video)">
-            <span class="video-library-card__cover"><video v-if="localMediaUrls[video.id]" :src="localMediaUrls[video.id]" muted playsinline preload="metadata"></video><img v-else :src="`/images/video-${(index % 3) + 1}.webp`" :alt="video.name" /><small>{{ video.duration }}</small></span>
+            <span class="video-library-card__cover"><video v-if="localMediaUrls[video.id]" :src="localMediaUrls[video.id]" muted playsinline preload="metadata"></video><img v-else :src="asset(`/images/video-${(index % 3) + 1}.webp`)" :alt="video.name" /><small>{{ video.duration }}</small></span>
             <span class="video-library-card__body"><strong>{{ video.name }}</strong><small>{{ video.kind || 'Личная запись' }} · {{ video.added || 'Добавлено недавно' }}</small></span>
             <i>↗</i>
           </button>
@@ -333,7 +334,7 @@ onUnmounted(() => {
 
       <template v-else>
         <div class="library-content-head"><div><p class="eyebrow">{{ filteredItems.length }} позиции</p><h2>Каталог моделей</h2></div><span class="library-status-note">Рендеры взяты из приложенного макета</span></div>
-        <figure class="model-reference-sheet"><img src="/images/models/model-catalog.webp" alt="Четыре 3D-модели из каталога референса" /><figcaption>Исходный лист моделей из макета. Отдельные мужские и детские рендеры не предоставлены.</figcaption></figure>
+        <figure class="model-reference-sheet"><img :src="asset('/images/models/model-catalog.webp')" alt="Четыре 3D-модели из каталога референса" /><figcaption>Исходный лист моделей из макета. Отдельные мужские и детские рендеры не предоставлены.</figcaption></figure>
         <div class="model-choice-list">
           <article v-for="model in filteredItems" :key="model.id" class="model-choice-row">
             <div><span class="library-card-kicker">{{ model.type }}</span><h3>{{ model.name }}</h3><p>{{ model.description }}</p></div>
@@ -347,7 +348,7 @@ onUnmounted(() => {
   <DialogPanel v-model="videoDialogOpen" :title="selectedVideo?.name || 'Видео'" size="wide">
     <div class="demo-player demo-player--local">
       <video v-if="selectedVideoUrl" class="library-video-player" :src="selectedVideoUrl" controls autoplay playsinline></video>
-      <div v-else class="local-video-placeholder"><img src="/images/video-2.webp" :alt="selectedVideo?.name || 'Демо-видео'" /><small>{{ selectedVideo?.fileName || selectedVideo?.duration }}</small></div>
+      <div v-else class="local-video-placeholder"><img :src="asset('/images/video-2.webp')" :alt="selectedVideo?.name || 'Демо-видео'" /><small>{{ selectedVideo?.fileName || selectedVideo?.duration }}</small></div>
       <p>{{ selectedVideoUrl ? 'Локальный предпросмотр: файл не покидает устройство и не отправляется на сервер.' : 'Видео отображается как демо-элемент. Добавьте свой файл, чтобы открыть локальный предпросмотр.' }}</p>
     </div>
   </DialogPanel>

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { BASE_PATH } from './lib/asset.js'
 import HomePage from './pages/HomePage.vue'
 import VideosPage from './pages/VideosPage.vue'
 import FeaturesPage from './pages/FeaturesPage.vue'
@@ -18,7 +19,7 @@ import { loadAccount } from './lib/workspaceStore'
 import { notify } from './lib/ui'
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(BASE_PATH),
   routes: [
     { path: '/', name: 'home', component: HomePage },
     { path: '/videos', name: 'videos', component: VideosPage },

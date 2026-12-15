@@ -1,4 +1,6 @@
-const API_PREFIX = '/api/v1'
+import { BASE_PATH } from './asset.js'
+
+const API_PREFIX = `${BASE_PATH}api/v1`
 const TOKEN_KEY = 'trustdans-access-token'
 const LEGACY_SESSION_KEY = 'trustdans-demo-session'
 

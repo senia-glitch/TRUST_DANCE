@@ -1,4 +1,5 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ProductHeader from '../components/ProductHeader.vue'
@@ -441,7 +442,7 @@ onUnmounted(() => {
 
           <template v-else-if="activeMode === 'model'">
             <div class="studio-panel-heading"><p class="eyebrow">Модели из референса</p><h2>Каталог моделей</h2><p>Выберите модель и количество объектов для сцены.</p></div>
-            <figure class="model-reference-board"><img src="/images/models/model-catalog.webp" alt="Каталог моделей из предоставленного макета" /><figcaption>Оригинальный рендер из пользовательского макета</figcaption></figure>
+            <figure class="model-reference-board"><img :src="asset('/images/models/model-catalog.webp')" alt="Каталог моделей из предоставленного макета" /><figcaption>Оригинальный рендер из пользовательского макета</figcaption></figure>
             <div class="studio-control-group">
               <div class="studio-control-group__head"><h3>Тип модели</h3></div>
               <div class="model-type-chips"><button v-for="type in ['Все', 'Женщина', 'Мужчина', 'Ребёнок']" :key="type" type="button" :class="{ 'model-type-chip--active': modelTypeFilter === type }" @click="modelTypeFilter = type">{{ type }}</button></div>
@@ -510,7 +511,7 @@ onUnmounted(() => {
               </div>
             </div>
             <div v-if="selectedActor" class="selected-component-card"><p class="eyebrow">Выбранный объект</p><strong>{{ selectedActor.name }} · {{ selectedActor.type }}</strong><div class="selected-component-card__actions"><button type="button" @click="toggleFreeze(selectedActor)">{{ selectedActor.frozen ? 'Разблокировать' : 'Закрепить' }}</button><button type="button" @click="toggleVisibility(selectedActor)">{{ selectedActor.hidden ? 'Показать' : 'Скрыть' }}</button><button type="button" @click="askRemoveActor(selectedActor)">Удалить</button></div></div>
-            <figure class="inspector-reference"><img src="/images/models/model-catalog.webp" alt="Исходный лист моделей из макета" /><figcaption>Источник превью: приложенный макет. Это не 3D-объект сцены.</figcaption></figure>
+            <figure class="inspector-reference"><img :src="asset('/images/models/model-catalog.webp')" alt="Исходный лист моделей из макета" /><figcaption>Источник превью: приложенный макет. Это не 3D-объект сцены.</figcaption></figure>
           </template>
           <template v-else-if="inspectorTab === 'catalog'">
             <div class="inspector-heading"><p class="eyebrow">Мок-каталог</p><h2>Движения</h2></div>

@@ -1,11 +1,12 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 const features = [
   {
     number: '01',
     title: 'Захват движений',
     text: 'Записывайте движение через камеру смартфона без сложного оборудования и специальных костюмов. Сохраните удачный фрагмент и возвращайтесь к нему в любой момент.',
     bullets: ['Запись через камеру смартфона', 'Библиотека сохранённых движений', 'Быстрый просмотр результата'],
-    image: '/images/editor-animation.webp',
+    image: asset('/images/editor-animation.webp'),
     imageAlt: 'Скриншот редактора анимации из макета TrustDans',
   },
   {
@@ -13,7 +14,7 @@ const features = [
     title: 'Модель',
     text: 'Подберите тип модели и количество танцоров для сцены. Посмотрите на выбранную композицию с разных ракурсов, прежде чем перейти к деталям.',
     bullets: ['Выбор аватара и состава группы', 'Настройка сцены под постановку', 'Просмотр в 3D'],
-    image: '/images/models/model-catalog.webp',
+    image: asset('/images/models/model-catalog.webp'),
     imageAlt: 'Каталог 3D-моделей из макета TrustDans',
   },
   {
@@ -21,7 +22,7 @@ const features = [
     title: 'Анимации',
     text: 'Создавайте библиотеку движений, назначайте сохранённую анимацию группе танцоров или проекту и редактируйте её на временной шкале кадров.',
     bullets: ['Повторное использование движений', 'Точная настройка по кадрам', 'Удобная временная шкала'],
-    image: '/images/references/animation-canvas.webp',
+    image: asset('/images/references/animation-canvas.webp'),
     imageAlt: 'Рабочая область анимации из макета TrustDans',
   },
   {
@@ -29,7 +30,7 @@ const features = [
     title: '3D-редактор сцены',
     text: 'Работайте с выбранной сценой: изменяйте параметры пространства и расставляйте модели. Редактор показывает выбранного танцора и точку времени.',
     bullets: ['Настройка пространства', 'Позиции и траектории моделей', 'Список компонентов аватара'],
-    image: '/images/references/scene-canvas.webp',
+    image: asset('/images/references/scene-canvas.webp'),
     imageAlt: 'Сцена с контрольными точками из макета TrustDans',
   },
   {
@@ -37,7 +38,7 @@ const features = [
     title: '2D-режим — вид сверху',
     text: 'Создавайте постановку и осматривайте перемещение танцоров в плоском виде. Переключайтесь между 2D и 3D, чтобы увидеть сцену с нужной перспективы.',
     bullets: ['Понятная схема перемещений', 'Переключение 2D / 3D', 'Контроль рисунка танца'],
-    image: '/images/references/scene-canvas.webp',
+    image: asset('/images/references/scene-canvas.webp'),
     imageAlt: 'Вид рабочей сцены сверху из макета TrustDans',
   },
 ]

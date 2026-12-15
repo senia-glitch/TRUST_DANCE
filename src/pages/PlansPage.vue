@@ -1,4 +1,5 @@
 <script setup>
+import { asset } from '../lib/asset.js'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
@@ -41,13 +42,13 @@ const plans = [
         </div>
         <div class="plan-type-grid plan-type-grid--pricing">
           <button class="plan-type-card" :class="{ 'plan-type-card--selected': selectedType === 'physical' }" type="button" @click="selectedType = 'physical'">
-            <img src="/images/hero-dance.webp" alt="Танцевальная сцена" />
+            <img :src="asset('/images/hero-dance.webp')" alt="Танцевальная сцена" />
             <span class="plan-type-card__shade"></span>
             <span class="plan-type-card__radio"></span>
             <span class="plan-type-card__text"><small>Личный аккаунт</small><strong>Я — физическое лицо</strong></span>
           </button>
           <button class="plan-type-card" :class="{ 'plan-type-card--selected': selectedType === 'business' }" type="button" @click="selectedType = 'business'">
-            <img src="/images/video-1.webp" alt="Танцевальная команда" />
+            <img :src="asset('/images/video-1.webp')" alt="Танцевальная команда" />
             <span class="plan-type-card__shade"></span>
             <span class="plan-type-card__radio"></span>
             <span class="plan-type-card__text"><small>Аккаунт организации</small><strong>Я — юридическое лицо</strong></span>
