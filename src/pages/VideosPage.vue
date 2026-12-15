@@ -9,7 +9,7 @@ const activeCategory = ref('Все')
 const selectedVideo = ref(null)
 const videoDialog = ref(false)
 const lessons = [
-  { title: 'Первый проект в TrustDans', category: 'Начало работы', duration: '06:40', image: asset('/images/editor-animation.webp'), description: 'Создайте проект и подготовьте пространство для постановки.' },
+  { title: 'Первый проект в Trust Dance', category: 'Начало работы', duration: '06:40', image: asset('/images/editor-animation.webp'), description: 'Создайте проект и подготовьте пространство для постановки.' },
   { title: 'Собираем команду на сцене', category: 'Работа со сценой', duration: '04:12', image: asset('/images/video-2.webp'), description: 'Добавьте участников и задайте каждому место в композиции.' },
   { title: 'Записываем движение', category: 'Захват движений', duration: '03:24', image: asset('/images/video-1.webp'), description: 'Запишите движение камерой смартфона и сохраните его в библиотеку.' },
   { title: 'Настраиваем траектории', category: 'Работа со сценой', duration: '05:18', image: asset('/images/video-3.webp'), description: 'Синхронизируйте перемещения танцоров на временной шкале.' },
@@ -32,7 +32,7 @@ function joinUpdates() {
 <template>
   <main class="page page--inner page--videos">
     <section class="container page-heading page-heading--wide">
-      <p class="eyebrow">Библиотека TrustDans</p>
+      <p class="eyebrow">Библиотека Trust Dance</p>
       <h1>Видео — инструкции</h1>
       <p>Разбирайтесь в платформе в удобном темпе: от первого проекта до готовой сцены.</p>
     </section>
@@ -40,7 +40,7 @@ function joinUpdates() {
     <section class="container featured-videos" aria-label="Популярные видео">
       <div class="featured-videos__head">
         <h2>Популярное</h2>
-        <span class="subtle-label">Подборка TrustDans</span>
+        <span class="subtle-label">Подборка Trust Dance</span>
       </div>
       <div class="featured-videos__row">
         <button v-for="(video, index) in featured" :key="video.title" class="featured-video" :class="{ 'featured-video--main': index === 1 }" type="button" @click="openVideo(video)">
@@ -82,7 +82,7 @@ function joinUpdates() {
       </div>
       <div class="video-join-card__action">
         <button class="button button--primary" type="button" @click="joinUpdates">Следить за новыми видео</button>
-        <RouterLink class="text-link" to="/register">Попробовать TrustDans <span>↗</span></RouterLink>
+        <RouterLink class="text-link" to="/register">Попробовать Trust Dance <span>↗</span></RouterLink>
       </div>
     </section>
   </main>

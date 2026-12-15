@@ -1,4 +1,4 @@
-# TrustDans backend
+# Trust Dance backend
 
 FastAPI на личном стеке event-infra + core-package + fastbase, PostgreSQL 17, Python 3.14.
 Миграции явные (Alembic): при старте приложение проверяет схему и само её не меняет.

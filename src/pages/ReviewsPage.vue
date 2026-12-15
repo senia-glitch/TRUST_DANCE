@@ -79,7 +79,7 @@ onMounted(loadReviews)
     <section class="container page-heading page-heading--center">
       <p class="eyebrow">Делимся опытом</p>
       <h1>Отзывы клиентов</h1>
-      <p>Что думают о TrustDans те, кто уже представляет танец по-новому.</p>
+      <p>Что думают о Trust Dance те, кто уже представляет танец по-новому.</p>
     </section>
     <section class="container reviews-toolbar"><div><span class="review-stars">★★★★★</span><strong>4,9 <small>из 5 · {{ countLabel }}</small></strong></div><button class="button button--primary" type="button" @click="openReviewForm">Оставить отзыв <span>↗</span></button></section>
     <section class="container reviews-grid">
@@ -90,7 +90,7 @@ onMounted(loadReviews)
         <p>«{{ review.text }}»</p><small>{{ review.date }}</small>
       </article>
     </section>
-    <section class="container reviews-invite"><p class="eyebrow">Ваш опыт важен</p><h2>Расскажите, как TrustDans помогает вам</h2><button class="button button--outline" type="button" @click="openReviewForm">Написать отзыв</button></section>
+    <section class="container reviews-invite"><p class="eyebrow">Ваш опыт важен</p><h2>Расскажите, как Trust Dance помогает вам</h2><button class="button button--outline" type="button" @click="openReviewForm">Написать отзыв</button></section>
   </main>
 
   <DialogPanel v-model="addReviewOpen" title="Оставить отзыв">

@@ -1,5 +1,6 @@
 <script setup>
-import { asset } from '../lib/asset.js'
+import BrandLogo from './BrandLogo.vue'
+import ThemeToggle from './ThemeToggle.vue'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { isSignedIn } from '../lib/api'
@@ -16,10 +17,12 @@ watch(() => route.fullPath, () => {
 <template>
   <header class="site-header">
     <div class="site-header__inner">
-      <RouterLink class="brand" to="/" aria-label="TrustDans — главная">
-        <img class="brand__lockup" :src="asset('/images/brand-lockup.webp')" alt="TrustDans" />
+      <RouterLink class="brand" to="/" aria-label="Trust Dance — главная">
+        <BrandLogo />
       </RouterLink>
 
+      <div class="site-header__tools">
+      <ThemeToggle />
       <button
         class="menu-toggle"
         type="button"
@@ -29,6 +32,7 @@ watch(() => route.fullPath, () => {
       >
         <span></span><span></span><span></span>
       </button>
+      </div>
 
       <nav class="main-nav" :class="{ 'main-nav--open': menuOpen }" aria-label="Главная навигация">
         <RouterLink class="nav-pill" to="/videos">Видео</RouterLink>

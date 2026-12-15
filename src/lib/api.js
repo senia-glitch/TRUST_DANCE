@@ -74,7 +74,7 @@ export async function api(path, { method = 'GET', body, auth = true, keepalive =
       keepalive,
     })
   } catch {
-    throw new ApiError(0, 'Сервер TrustDans недоступен. Проверьте, что backend запущен.')
+    throw new ApiError(0, 'Сервер Trust Dance недоступен. Проверьте, что backend запущен.')
   }
 
   if (response.status === 204) return null

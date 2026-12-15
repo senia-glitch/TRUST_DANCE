@@ -1,4 +1,6 @@
 <script setup>
+import BrandLogo from '../components/BrandLogo.vue'
+import ThemeToggle from '../components/ThemeToggle.vue'
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import DialogPanel from '../components/DialogPanel.vue'
@@ -39,7 +41,7 @@ async function submitLogin() {
 function sendReset() {
   forgotOpen.value = false
   forgotEmail.value = ''
-  notify('Восстановление пароля по почте пока не подключено. Обратитесь в поддержку TrustDans.', 'error')
+  notify('Восстановление пароля по почте пока не подключено. Обратитесь в поддержку Trust Dance.', 'error')
 }
 
 function socialLogin(name) {
@@ -51,9 +53,10 @@ function socialLogin(name) {
   <main class="auth-page auth-page--login">
     <div class="auth-page__photo" aria-hidden="true"></div>
     <div class="auth-page__grain" aria-hidden="true"></div>
+    <ThemeToggle floating />
     <div class="auth-layout auth-layout--login">
       <section class="auth-welcome">
-        <RouterLink class="auth-brand" to="/">Trust<span>Dans</span></RouterLink>
+        <RouterLink class="auth-brand" to="/" aria-label="Trust Dance — главная"><BrandLogo /></RouterLink>
         <p class="eyebrow">Танец начинается с идеи</p>
         <h1>Добро<br />пожаловать!</h1>
         <p>Ещё нет аккаунта?<br /><span>Создайте его за минуту.</span></p>
@@ -66,7 +69,7 @@ function socialLogin(name) {
           <label class="field-label">Имя пользователя или почта<input v-model="form.username" required autocomplete="username" placeholder="Введите имя пользователя или почту" /></label>
           <label class="field-label field-label--password">Пароль<input v-model="form.password" required :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Введите пароль" /><button type="button" :aria-label="showPassword ? 'Скрыть пароль' : 'Показать пароль'" @click="showPassword = !showPassword">{{ showPassword ? '◉' : '◎' }}</button></label>
           <button class="auth-forgot" type="button" @click="forgotOpen = true">Забыли пароль?</button>
-          <button class="button button--outline button--full auth-submit" type="submit" :disabled="submitting">{{ submitting ? 'Входим…' : 'Войти' }}</button>
+          <button class="button button--primary button--full auth-submit" type="submit" :disabled="submitting">{{ submitting ? 'Входим…' : 'Войти' }}</button>
         </form>
         <div class="auth-social"><span>Войти с помощью</span><div><button type="button" aria-label="Telegram" @click="socialLogin('Telegram')">✈</button><button type="button" aria-label="ВКонтакте" @click="socialLogin('ВКонтакте')">ᴠк</button><button type="button" aria-label="Одноклассники" @click="socialLogin('Одноклассники')">◎</button></div></div>
         <p class="auth-mobile-switch">Нет аккаунта? <RouterLink to="/register">Создать аккаунт</RouterLink></p>

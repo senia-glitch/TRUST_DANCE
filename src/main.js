@@ -4,6 +4,7 @@ import router from './router'
 import { onUnauthorized } from './lib/api'
 import { onSaveError, resetAccount } from './lib/workspaceStore'
 import { notify } from './lib/ui'
+import { initTheme } from './lib/theme'
 import './assets/styles.css'
 import './assets/product.css'
 import './assets/editor.css'
@@ -16,4 +17,5 @@ onUnauthorized((message) => {
 })
 onSaveError((message) => notify(message, 'error'))
 
+initTheme()
 createApp(App).use(router).mount('#app')

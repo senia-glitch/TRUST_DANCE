@@ -282,7 +282,7 @@ onUnmounted(() => {
       <div class="library-toolbar">
         <div class="library-view-tabs">
           <RouterLink :to="`/library/${kind}`" class="library-view-tab library-view-tab--active">{{ kind === 'models' ? 'Мои модели' : kind === 'music' ? 'Моя музыка' : kind === 'videos' ? 'Мои видео' : 'Сохранённые движения' }}</RouterLink>
-          <span class="library-view-tab library-view-tab--soft">{{ kind === 'models' ? 'Каталог моделей' : kind === 'music' ? 'Музыка TrustDans' : 'Мои файлы' }}</span>
+          <span class="library-view-tab library-view-tab--soft">{{ kind === 'models' ? 'Каталог моделей' : kind === 'music' ? 'Музыка Trust Dance' : 'Мои файлы' }}</span>
         </div>
         <label class="library-search"><span>⌕</span><input v-model="query" type="search" placeholder="Поиск в библиотеке" /></label>
       </div>
@@ -316,7 +316,7 @@ onUnmounted(() => {
         <div class="music-library-layout">
           <aside class="music-categories"><h2>Категория</h2><button v-for="category in musicCategories" :key="category" type="button" :class="{ 'music-category--active': musicCategory === category }" @click="musicCategory = category">{{ category }}<span>{{ category === 'Все' ? workspace.library.music.length : workspace.library.music.filter((item) => item.category === category).length }}</span></button></aside>
           <div class="music-tracks-panel">
-            <div class="library-content-head"><div><p class="eyebrow">{{ filteredItems.length }} трека</p><h2>{{ musicCategory === 'Все' ? 'Музыка TrustDans' : musicCategory }}</h2></div><button class="quiet-button" type="button" @click="triggerUpload">＋ Добавить с устройства</button></div>
+            <div class="library-content-head"><div><p class="eyebrow">{{ filteredItems.length }} трека</p><h2>{{ musicCategory === 'Все' ? 'Музыка Trust Dance' : musicCategory }}</h2></div><button class="quiet-button" type="button" @click="triggerUpload">＋ Добавить с устройства</button></div>
             <div class="music-track-list">
               <article v-for="track in filteredItems" :key="track.id" class="music-track-row" :class="{ 'music-track-row--playing': playingTrack === track.id }">
                 <button class="music-play-button" type="button" :disabled="!localMediaUrls[track.id]" :aria-label="playingTrack === track.id ? 'Остановить предпрослушивание' : 'Предпрослушать трек'" @click="toggleTrack(track)">{{ playingTrack === track.id ? 'Ⅱ' : '▶' }}</button>

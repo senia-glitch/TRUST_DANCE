@@ -1,4 +1,6 @@
 <script setup>
+import BrandLogo from '../components/BrandLogo.vue'
+import ThemeToggle from '../components/ThemeToggle.vue'
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { api, setToken } from '../lib/api'
@@ -36,9 +38,10 @@ async function submitRegistration() {
   <main class="auth-page auth-page--register">
     <div class="auth-page__photo" aria-hidden="true"></div>
     <div class="auth-page__grain" aria-hidden="true"></div>
+    <ThemeToggle floating />
     <div class="auth-layout auth-layout--register">
       <section class="auth-form-panel auth-form-panel--register">
-        <RouterLink class="auth-brand auth-brand--mobile" to="/">Trust<span>Dans</span></RouterLink>
+        <RouterLink class="auth-brand auth-brand--mobile" to="/" aria-label="Trust Dance — главная"><BrandLogo /></RouterLink>
         <div class="auth-form-heading"><p class="eyebrow">Ваше пространство для идей</p><h2>Регистрация</h2><p>Начните бесплатно — пробный период 14 дней</p></div>
         <form class="auth-form" @submit.prevent="submitRegistration">
           <label class="field-label">Имя пользователя<input v-model="form.username" required autocomplete="username" placeholder="Как к вам обращаться" /></label>
@@ -51,7 +54,7 @@ async function submitRegistration() {
         <p class="auth-mobile-switch">Уже есть аккаунт? <RouterLink to="/login">Войти</RouterLink></p>
       </section>
       <section class="auth-welcome auth-welcome--register">
-        <RouterLink class="auth-brand" to="/">Trust<span>Dans</span></RouterLink>
+        <RouterLink class="auth-brand" to="/" aria-label="Trust Dance — главная"><BrandLogo /></RouterLink>
         <p class="eyebrow">С возвращением</p>
         <h1>Рады, что<br />вы с нами</h1>
         <p>Уже есть аккаунт?<br /><span>Продолжайте создавать.</span></p>

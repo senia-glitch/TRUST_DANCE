@@ -21,7 +21,7 @@ const close = () => emit('update:modelValue', false)
           :aria-label="title || 'Диалоговое окно'"
         >
           <button class="modal-close" type="button" aria-label="Закрыть" @click="close">×</button>
-          <p v-if="title" class="modal-kicker">TrustDans</p>
+          <p v-if="title" class="modal-kicker">Trust Dance</p>
           <h2 v-if="title" class="modal-title">{{ title }}</h2>
           <slot />
         </section>

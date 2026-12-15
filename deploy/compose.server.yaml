@@ -1,5 +1,5 @@
 # Server overrides: docker compose -f compose.yaml -f deploy/compose.server.yaml up -d
-# Memory caps keep TrustDans from starving other projects on a small server.
+# Memory caps keep Trust Dance from starving other projects on a small server.
 services:
   app:
     mem_limit: 384m
