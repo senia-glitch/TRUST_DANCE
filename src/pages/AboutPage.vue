@@ -1,11 +1,7 @@
 <script setup>
 import { asset } from '../lib/asset.js'
-const team = [
-  { initials: 'АР', name: 'Алёна Рудакова', role: 'Руководитель проекта', text: 'Стратегия, коммуникации и развитие продукта.' },
-  { initials: 'МК', name: 'Михаил Кузьмин', role: 'Frontend / 3D-разработчик', text: '3D-визуализация и захват движений.' },
-  { initials: 'АС', name: 'Арсений Шпаковский', role: 'Backend-разработчик', text: 'Серверная часть, API и базы данных.' },
-  { initials: 'ЕН', name: 'Елизавета Новикова', role: 'Аналитик / PM', text: 'Исследования, roadmap и обратная связь.' },
-]
+import { team } from '../lib/team.js'
+const [lead, ...crew] = team
 const values = [
   { number: '01', title: 'Простота', text: 'Убираем лишнее. Инструмент должен быть понятным с первого знакомства.' },
   { number: '02', title: 'Доступность', text: 'Создаём пространство, где можно работать без дорогого оборудования.' },
@@ -30,8 +26,14 @@ const values = [
     <section id="team" class="container team-section">
       <div class="section-heading section-heading--left"><p class="eyebrow">Те, кто создаёт TRUST DANCE</p><h2 class="section-title">Наша команда</h2></div>
       <div class="team-grid">
-        <article class="team-card team-card--featured"><img :src="asset('/images/team-karolina.webp')" alt="Каролина Катунева" /><div class="team-card__body"><span class="team-card__role">UI / UX</span><h3>Каролина Катунева</h3><p>Создаёт интерфейс и дизайн-систему, опираясь на опыт танцевального коллектива.</p></div></article>
-        <article v-for="member in team" :key="member.name" class="team-card team-card--initials"><div class="team-card__avatar">{{ member.initials }}</div><div class="team-card__body"><span class="team-card__role">{{ member.role }}</span><h3>{{ member.name }}</h3><p>{{ member.text }}</p></div></article>
+        <article class="team-card team-card--lead">
+          <img :src="lead.photo" :alt="lead.name" :style="{ objectPosition: lead.focus }" />
+          <div class="team-card__body"><span class="team-card__role">{{ lead.role }}</span><h3>{{ lead.name }}</h3><p>{{ lead.text }}</p></div>
+        </article>
+        <article v-for="member in crew" :key="member.name" class="team-card">
+          <img :src="member.photo" :alt="member.name" :style="{ objectPosition: member.focus }" />
+          <div class="team-card__body"><span class="team-card__role">{{ member.role }}</span><h3>{{ member.name }}</h3><p>{{ member.text }}</p></div>
+        </article>
       </div>
     </section>
 

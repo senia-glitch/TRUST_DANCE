@@ -1,5 +1,6 @@
 <script setup>
 import { asset } from '../lib/asset.js'
+import { team } from '../lib/team.js'
 import { computed, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import DialogPanel from '../components/DialogPanel.vue'
@@ -136,8 +137,10 @@ function shiftReview(direction) {
         </div>
         <div class="team-feature">
           <div class="team-feature__heading"><p class="eyebrow">Люди за проектом</p><h2>Команда</h2></div>
-          <div class="team-feature__portrait"><img :src="asset('/images/team-karolina.webp')" alt="Каролина Катунева, UI/UX-дизайнер" /></div>
-          <div class="team-feature__caption"><strong>Каролина Катунева</strong><span>UI/UX-дизайнер сайта</span></div>
+          <ul class="team-list">
+            <li v-for="member in team" :key="member.name"><img :src="member.photo" :alt="member.name" :style="{ objectPosition: member.focus }" /><span><strong>{{ member.name }}</strong><small>{{ member.role }}</small></span></li>
+          </ul>
+          <RouterLink class="text-link team-feature__link" to="/about#team">Познакомиться с командой <span>↗</span></RouterLink>
         </div>
       </div>
     </section>
