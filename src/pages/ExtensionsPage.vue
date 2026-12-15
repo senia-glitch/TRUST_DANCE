@@ -28,7 +28,7 @@ const extensions = [
 
     <section class="container extension-grid">
       <article v-for="item in extensions" :key="item.id" class="extension-card" :class="`extension-card--${item.tone}`">
-        <div class="extension-card__top"><span class="extension-card__label">Trust Dance · {{ item.id === 'basic' ? '01' : '02' }}</span><span class="extension-card__icon">✦</span></div>
+        <div class="extension-card__top"><span class="extension-card__label">TRUST DANCE · {{ item.id === 'basic' ? '01' : '02' }}</span><span class="extension-card__icon">✦</span></div>
         <h2>{{ item.title }}</h2>
         <p class="extension-card__price"><span>руб. / месяц</span><strong>{{ item.price }} <small>₽</small></strong></p>
         <p class="extension-card__description">{{ item.description }}</p>

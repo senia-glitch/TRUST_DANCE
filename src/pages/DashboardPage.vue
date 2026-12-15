@@ -129,7 +129,7 @@ function confirmDelete() {
       <article class="dashboard-subscription-card">
         <div class="dashboard-subscription-card__top"><p class="eyebrow">Подписка и настройки</p><span class="subscription-status"><i></i>{{ workspace.subscription.status }}</span></div>
         <h2>{{ workspace.subscription.plan }}</h2>
-        <p>Доступ ко всем основным инструментам Trust Dance.</p>
+        <p>Доступ ко всем основным инструментам TRUST DANCE.</p>
         <div class="subscription-meter"><span></span></div>
         <div class="dashboard-subscription-card__info"><span>Доступно ещё</span><strong>{{ workspace.subscription.expires }}</strong></div>
         <RouterLink class="button button--primary button--full" to="/plans">Продлить или сменить план <span>↗</span></RouterLink>

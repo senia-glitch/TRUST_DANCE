@@ -37,8 +37,8 @@
     </div>
     <div class="site-footer__bottom">
       <span>г. Иркутск</span>
-      <RouterLink class="footer-wordmark" to="/">Trust Dance</RouterLink>
-      <span class="footer-copy">© Trust Dance, 2026</span>
+      <RouterLink class="footer-wordmark" to="/">TRUST DANCE</RouterLink>
+      <span class="footer-copy">© TRUST DANCE, 2026</span>
     </div>
   </footer>
 </template>

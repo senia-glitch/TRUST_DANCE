@@ -1,4 +1,4 @@
-/* Authenticated demo product: keeps the Trust Dance black / wine / copper identity. */
+/* Authenticated demo product: keeps the TRUST DANCE black / wine / copper identity. */
 .app-shell--product { background: var(--surface-2)}
 .product-app { min-height: 100vh; background: var(--surface)}
 .product-header { position: sticky; top: 0; z-index: 30; display: flex; min-height: 68px; align-items: center; gap: 25px; padding: 10px clamp(16px, 3vw, 42px); border-bottom: 1px solid var(--border); background: var(--surface-2); box-shadow: var(--shadow); backdrop-filter: blur(15px)}
@@ -362,7 +362,6 @@
   .product-header__links { display: none}
   .product-header:not(.product-header--studio) .product-header__context { display: none}
   .product-header .theme-toggle { width: 34px; height: 34px}
-  .product-brand__image { width: 140px; height: 38px}
   .product-logout { white-space: nowrap}
   .product-header__links + .product-header__actions { margin-left: auto}
   .product-header__actions { gap: 8px; margin-left: auto}

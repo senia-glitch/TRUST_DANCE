@@ -40,7 +40,7 @@ const libraryLinks = [
           <p>{{ workspace.subscription.status }} · {{ workspace.subscription.expires }}</p>
           <RouterLink to="/plans">Управлять планом <span>↗</span></RouterLink>
         </div>
-        <div class="sidebar-footer"><span>Trust Dance studio</span><span>v0.1 · demo</span></div>
+        <div class="sidebar-footer"><span>TRUST DANCE studio</span><span>v0.1 · demo</span></div>
       </aside>
 
       <main class="product-main">

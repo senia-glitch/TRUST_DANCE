@@ -101,7 +101,7 @@ async function submitOrder() {
 
       <aside class="order-summary">
         <p class="eyebrow">Ваш выбор</p>
-        <div class="order-summary__brand"><span class="brand-monogram">TD</span><span>Trust Dance<br /><small>Подписка на 1 месяц</small></span></div>
+        <div class="order-summary__brand"><span class="brand-monogram">TD</span><span>TRUST DANCE<br /><small>Подписка на 1 месяц</small></span></div>
         <div class="order-summary__plan"><span>{{ account }}</span><strong>{{ plan }}</strong><small>Доступ к платформе на 1 месяц</small></div>
         <ul class="order-perks"><li>3D-сцены и модели</li><li>Библиотека движений</li><li>Экспорт постановки</li><li>Доступ к обучающим материалам</li></ul>
         <div class="order-summary__line"><span>Стоимость покупки</span><b>{{ price }} ₽</b></div>

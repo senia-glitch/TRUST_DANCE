@@ -1,7 +1,7 @@
-# Trust Dance на сервере рядом с другим сайтом
+# TRUST DANCE на сервере рядом с другим сайтом
 
 Схема: сайт открывается как `https://<существующий-домен>/trustdans/`. Домен, сертификат и nginx уже есть
-и обслуживают другой проект; Trust Dance добавляет к ним только маршрут `/trustdans/`.
+и обслуживают другой проект; TRUST DANCE добавляет к ним только маршрут `/trustdans/`.
 
 ```
 браузер ──https──> nginx (443, сертификат домена)
@@ -36,4 +36,4 @@ nginx -t && systemctl reload nginx
 - Обновить: `git pull`, затем та же команда `up -d --build --wait` (данные в томах сохраняются).
 - Остановить: `docker compose -f compose.yaml -f deploy/compose.server.yaml down` (данные сохраняются).
 - Убрать с сервера полностью: удалить строку `include` и файл из `/etc/nginx/snippets`, `nginx -t && systemctl reload nginx`,
-  затем `docker compose ... down -v` (удаляет данные и секреты Trust Dance) и папку `/opt/trustdans`.
+  затем `docker compose ... down -v` (удаляет данные и секреты TRUST DANCE) и папку `/opt/trustdans`.

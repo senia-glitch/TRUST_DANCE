@@ -40,7 +40,7 @@ async function submitLogin() {
 function sendReset() {
   forgotOpen.value = false
   forgotEmail.value = ''
-  notify('Восстановление пароля по почте пока не подключено. Обратитесь в поддержку Trust Dance.', 'error')
+  notify('Восстановление пароля по почте пока не подключено. Обратитесь в поддержку TRUST DANCE.', 'error')
 }
 
 function socialLogin(name) {
@@ -55,7 +55,7 @@ function socialLogin(name) {
     <ThemeToggle floating />
     <div class="auth-layout auth-layout--login">
       <section class="auth-welcome">
-        <RouterLink class="auth-brand" to="/">Trust <span>Dance</span></RouterLink>
+        <RouterLink class="auth-brand" to="/">TRUST <span>DANCE</span></RouterLink>
         <p class="eyebrow">Танец начинается с идеи</p>
         <h1>Добро<br />пожаловать!</h1>
         <p>Ещё нет аккаунта?<br /><span>Создайте его за минуту.</span></p>

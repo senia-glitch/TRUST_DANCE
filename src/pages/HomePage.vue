@@ -9,7 +9,7 @@ const videos = [
   { title: 'Танец в движении', category: 'Практика', time: '03:24', image: asset('/images/video-1.webp') },
   { title: 'Постановка для сцены', category: 'Работа со сценой', time: '05:18', image: asset('/images/video-2.webp') },
   { title: 'Синхронность команды', category: 'Практика', time: '04:02', image: asset('/images/video-3.webp') },
-  { title: 'Первый проект в Trust Dance', category: 'Начало работы', time: '06:40', image: asset('/images/editor-animation.webp') },
+  { title: 'Первый проект в TRUST DANCE', category: 'Начало работы', time: '06:40', image: asset('/images/editor-animation.webp') },
 ]
 const activeVideo = ref(1)
 const visibleVideos = computed(() => [-1, 0, 1].map((offset) => {
@@ -131,7 +131,7 @@ function shiftReview(direction) {
           <p class="eyebrow">Наша идея</p>
           <h2>О нас</h2>
           <p>Мы — команда студентов и молодых специалистов из Иркутска. Мы любим танцы, технологии и верим, что творчество должно быть доступно каждому.</p>
-          <p>Trust Dance помогает хореографам тратить меньше времени на бумажные схемы и больше — на само творчество.</p>
+          <p>TRUST DANCE помогает хореографам тратить меньше времени на бумажные схемы и больше — на само творчество.</p>
           <RouterLink class="text-link" to="/about">Узнать нашу историю <span>↗</span></RouterLink>
         </div>
         <div class="team-feature">
@@ -160,7 +160,7 @@ function shiftReview(direction) {
     <section class="section home-benefits">
       <div class="container">
         <div class="section-heading section-heading--center">
-          <p class="eyebrow">Зачем Trust Dance</p>
+          <p class="eyebrow">Зачем TRUST DANCE</p>
           <h2 class="section-title section-title--pill">Что подходит именно вам?</h2>
         </div>
         <div class="benefit-grid">

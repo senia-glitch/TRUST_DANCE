@@ -57,10 +57,10 @@ function defaultLibrary() {
       { id: 'video-demo-2', name: 'Репетиция · фрагмент', duration: '00:32', added: 'Вчера', kind: 'Личная запись' },
     ],
     music: [
-      { id: 'music-1', name: 'Танцевальный этюд', artist: 'Trust Dance library', duration: '02:48', category: 'Поп', bpm: 124 },
-      { id: 'music-2', name: 'Ритм города', artist: 'Trust Dance library', duration: '03:12', category: 'Хип-хоп', bpm: 96 },
-      { id: 'music-3', name: 'Тихая сцена', artist: 'Trust Dance library', duration: '02:21', category: 'Блюз', bpm: 78 },
-      { id: 'music-4', name: 'Импульс', artist: 'Trust Dance library', duration: '03:04', category: 'Рок', bpm: 132 },
+      { id: 'music-1', name: 'Танцевальный этюд', artist: 'TRUST DANCE library', duration: '02:48', category: 'Поп', bpm: 124 },
+      { id: 'music-2', name: 'Ритм города', artist: 'TRUST DANCE library', duration: '03:12', category: 'Хип-хоп', bpm: 96 },
+      { id: 'music-3', name: 'Тихая сцена', artist: 'TRUST DANCE library', duration: '02:21', category: 'Блюз', bpm: 78 },
+      { id: 'music-4', name: 'Импульс', artist: 'TRUST DANCE library', duration: '03:04', category: 'Рок', bpm: 132 },
     ],
     models: [
       { id: 'model-01', name: 'Модель_1', type: 'Женщина', referenceIndex: 0, description: 'Первая модель из приложенного каталога.' },

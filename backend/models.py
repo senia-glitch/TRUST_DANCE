@@ -1,4 +1,4 @@
-"""TrustDans storage models. Every table must be listed in get_all_schemas()."""
+"""TRUST DANCE storage models. Every table must be listed in get_all_schemas()."""
 from datetime import datetime
 from typing import Any
 

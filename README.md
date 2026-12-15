@@ -1,4 +1,4 @@
-# Trust Dance
+# TRUST DANCE
 
 Веб-платформа для постановки танцев: каталог видео, тарифы, отзывы, личный кабинет и редактор сцены с моделями, траекториями и таймлайном.
 
@@ -44,7 +44,7 @@ docker compose up --build
 
 ## На сервере рядом с другим сайтом
 
-Trust Dance можно открыть по пути существующего домена, например `https://example.ru/trustdans/`, не трогая другой сайт: см. [deploy/README.md](deploy/README.md).
+TRUST DANCE можно открыть по пути существующего домена, например `https://example.ru/trustdans/`, не трогая другой сайт: см. [deploy/README.md](deploy/README.md).
 
 ## Разработка без Docker-сборки приложения
 
