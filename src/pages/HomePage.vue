@@ -138,7 +138,7 @@ function shiftReview(direction) {
         <div class="team-feature">
           <div class="team-feature__heading"><p class="eyebrow">Люди за проектом</p><h2>Команда</h2></div>
           <ul class="team-list">
-            <li v-for="member in team" :key="member.name"><img :src="member.photo" :alt="member.name" :style="{ objectPosition: member.focus }" /><span><strong>{{ member.name }}</strong><small>{{ member.role }}</small></span></li>
+            <li v-for="member in team" :key="member.name"><img :src="member.photos[0].src" :alt="member.name" :style="{ objectPosition: member.photos[0].focus }" /><span><strong>{{ member.name }}</strong><small>{{ member.role }}</small></span></li>
           </ul>
           <RouterLink class="text-link team-feature__link" to="/about#team">Познакомиться с командой <span>↗</span></RouterLink>
         </div>

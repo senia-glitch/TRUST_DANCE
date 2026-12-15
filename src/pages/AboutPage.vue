@@ -1,5 +1,6 @@
 <script setup>
 import { asset } from '../lib/asset.js'
+import TeamPhoto from '../components/TeamPhoto.vue'
 import { team } from '../lib/team.js'
 const [lead, ...crew] = team
 const values = [
@@ -27,11 +28,11 @@ const values = [
       <div class="section-heading section-heading--left"><p class="eyebrow">Те, кто создаёт TRUST DANCE</p><h2 class="section-title">Наша команда</h2></div>
       <div class="team-grid">
         <article class="team-card team-card--lead">
-          <img :src="lead.photo" :alt="lead.name" :style="{ objectPosition: lead.focus }" />
+          <TeamPhoto :photos="lead.photos" :name="lead.name" />
           <div class="team-card__body"><span class="team-card__role">{{ lead.role }}</span><h3>{{ lead.name }}</h3><p>{{ lead.text }}</p></div>
         </article>
         <article v-for="member in crew" :key="member.name" class="team-card">
-          <img :src="member.photo" :alt="member.name" :style="{ objectPosition: member.focus }" />
+          <TeamPhoto :photos="member.photos" :name="member.name" />
           <div class="team-card__body"><span class="team-card__role">{{ member.role }}</span><h3>{{ member.name }}</h3><p>{{ member.text }}</p></div>
         </article>
       </div>
