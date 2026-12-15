@@ -100,13 +100,11 @@ h1, h2, h3 { margin: 0; font-weight: 650; }
 .page-heading > p:not(.eyebrow) { max-width: 640px; margin-top: 20px; color: var(--text-2); font-size: 18px; line-height: 1.65; }
 .page-heading--center > p:not(.eyebrow) { margin-inline: auto; }
 
-/* Brand: logo and theme switch */
-.brand-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); white-space: nowrap; }
-.brand-logo__mark { display: block; width: 34px; height: 34px; flex: 0 0 auto; }
-.brand-logo__word { font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
-.brand-logo__word span { color: var(--gold-soft); font-weight: 600; }
-.brand-logo--small .brand-logo__mark { width: 28px; height: 28px; }
-.brand-logo--small .brand-logo__word { font-size: 16px; }
+/* Brand: original raster lockup and theme switch */
+.brand__lockup { display: block; width: clamp(190px, 22vw, 260px); height: auto; filter: contrast(1.6); mix-blend-mode: screen; }
+.product-brand__image { display: block; width: 172px; height: 46px; object-fit: contain; filter: contrast(1.6); mix-blend-mode: screen; }
+/* contrast() drops the lockup's dark backdrop to pure black, so it vanishes in the blend. Light theme: the dark lockup is inverted into its light counterpart and multiplied onto the page. */
+:root[data-theme='light'] .brand__lockup, :root[data-theme='light'] .product-brand__image { filter: contrast(1.6) invert(1) hue-rotate(180deg) saturate(1.2); mix-blend-mode: multiply; }
 .theme-toggle { display: inline-grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; padding: 0; border: 1px solid var(--border-strong); border-radius: 10px; background: transparent; color: var(--text-2); cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
 .theme-toggle:hover { border-color: var(--gold); background: var(--surface-3); color: var(--text); }
 .theme-toggle svg { width: 18px; height: 18px; }
@@ -141,7 +139,7 @@ h1, h2, h3 { margin: 0; font-weight: 650; }
 .social-links a { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-2); font-size: 13px; }
 .social-links a:hover { border-color: var(--gold); color: var(--text); }
 .site-footer__bottom { width: min(1240px, calc(100% - 48px)); margin: 40px auto 0; padding-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--border); color: var(--subtle); font-size: 13px; }
-.footer-wordmark { display: inline-flex; }
+.footer-wordmark { color: var(--cream); font-family: Georgia, serif; font-size: 26px; font-variant: small-caps; letter-spacing: .12em; }
 .footer-copy { letter-spacing: 0; }
 
 /* Buttons, forms, and dialogs */
@@ -448,7 +446,7 @@ h1, h2, h3 { margin: 0; font-weight: 650; }
 .auth-page__grain { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6,4,4,.91), rgba(6,4,4,.38) 50%, rgba(7,3,5,.72)), linear-gradient(0deg, rgba(3,2,3,.42), transparent 55%, rgba(35,3,12,.3))}
 .auth-layout { display: grid; width: min(1280px, 100%); min-height: min(740px, calc(100svh - 60px)); grid-template-columns: 1fr .92fr; align-items: stretch; gap: clamp(30px, 6vw, 90px)}
 .auth-welcome { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(34px, 6vw, 76px); border: 1px solid rgba(229,174,118,.17); border-radius: 20px; background: linear-gradient(105deg, rgba(7,5,5,.92), rgba(10,6,7,.66) 78%, rgba(14,6,8,.35)); backdrop-filter: blur(4px)}
-.auth-brand { display: inline-block; margin-bottom: auto; padding-bottom: 40px; color: var(--text);  font-size: 34px;  font-weight: 700; letter-spacing: .04em}
+.auth-brand { display: inline-block; margin-bottom: auto; padding-bottom: 40px; color: var(--text); font-family: Georgia, serif; font-size: 34px; font-variant: small-caps; font-weight: 700; letter-spacing: .08em}
 .auth-brand span { font-weight: 400}
 .auth-welcome .eyebrow { margin-bottom: 18px}
 .auth-welcome h1 { color: var(--cream); font-size: clamp(52px, 6vw, 78px); line-height: .95; letter-spacing: -.055em}
@@ -581,6 +579,8 @@ h1, h2, h3 { margin: 0; font-weight: 650; }
   .site-header { padding: 11px 0}
   .site-header__inner { width: calc(100% - 30px); min-height: 48px}
   .menu-toggle { display: block; z-index: 2}
+  .brand__lockup { width: min(190px, 52vw)}
+  .footer-wordmark { font-size: 22px}
   .main-nav { position: absolute; top: calc(100% + 7px); right: 15px; left: 15px; display: none; flex-direction: column; align-items: stretch; padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow)}
   .main-nav--open { display: flex}
   .nav-pill, .nav-pill--login { min-width: 0; width: 100%; justify-content: flex-start; padding: 11px 14px; border-radius: 10px; font-size: 14px}

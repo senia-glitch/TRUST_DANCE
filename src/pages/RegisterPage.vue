@@ -1,5 +1,4 @@
 <script setup>
-import BrandLogo from '../components/BrandLogo.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -41,7 +40,7 @@ async function submitRegistration() {
     <ThemeToggle floating />
     <div class="auth-layout auth-layout--register">
       <section class="auth-form-panel auth-form-panel--register">
-        <RouterLink class="auth-brand auth-brand--mobile" to="/" aria-label="Trust Dance — главная"><BrandLogo /></RouterLink>
+        <RouterLink class="auth-brand auth-brand--mobile" to="/">Trust <span>Dance</span></RouterLink>
         <div class="auth-form-heading"><p class="eyebrow">Ваше пространство для идей</p><h2>Регистрация</h2><p>Начните бесплатно — пробный период 14 дней</p></div>
         <form class="auth-form" @submit.prevent="submitRegistration">
           <label class="field-label">Имя пользователя<input v-model="form.username" required autocomplete="username" placeholder="Как к вам обращаться" /></label>
@@ -54,7 +53,7 @@ async function submitRegistration() {
         <p class="auth-mobile-switch">Уже есть аккаунт? <RouterLink to="/login">Войти</RouterLink></p>
       </section>
       <section class="auth-welcome auth-welcome--register">
-        <RouterLink class="auth-brand" to="/" aria-label="Trust Dance — главная"><BrandLogo /></RouterLink>
+        <RouterLink class="auth-brand" to="/">Trust <span>Dance</span></RouterLink>
         <p class="eyebrow">С возвращением</p>
         <h1>Рады, что<br />вы с нами</h1>
         <p>Уже есть аккаунт?<br /><span>Продолжайте создавать.</span></p>

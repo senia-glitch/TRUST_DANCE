@@ -362,6 +362,7 @@
   .product-header__links { display: none}
   .product-header:not(.product-header--studio) .product-header__context { display: none}
   .product-header .theme-toggle { width: 34px; height: 34px}
+  .product-brand__image { width: 140px; height: 38px}
   .product-logout { white-space: nowrap}
   .product-header__links + .product-header__actions { margin-left: auto}
   .product-header__actions { gap: 8px; margin-left: auto}

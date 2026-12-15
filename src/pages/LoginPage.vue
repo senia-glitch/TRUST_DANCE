@@ -1,5 +1,4 @@
 <script setup>
-import BrandLogo from '../components/BrandLogo.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -56,7 +55,7 @@ function socialLogin(name) {
     <ThemeToggle floating />
     <div class="auth-layout auth-layout--login">
       <section class="auth-welcome">
-        <RouterLink class="auth-brand" to="/" aria-label="Trust Dance — главная"><BrandLogo /></RouterLink>
+        <RouterLink class="auth-brand" to="/">Trust <span>Dance</span></RouterLink>
         <p class="eyebrow">Танец начинается с идеи</p>
         <h1>Добро<br />пожаловать!</h1>
         <p>Ещё нет аккаунта?<br /><span>Создайте его за минуту.</span></p>

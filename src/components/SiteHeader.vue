@@ -1,5 +1,5 @@
 <script setup>
-import BrandLogo from './BrandLogo.vue'
+import { asset } from '../lib/asset.js'
 import ThemeToggle from './ThemeToggle.vue'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -18,7 +18,7 @@ watch(() => route.fullPath, () => {
   <header class="site-header">
     <div class="site-header__inner">
       <RouterLink class="brand" to="/" aria-label="Trust Dance — главная">
-        <BrandLogo />
+        <img class="brand__lockup" :src="asset('/images/brand-lockup.webp')" alt="Trust Dance" />
       </RouterLink>
 
       <div class="site-header__tools">

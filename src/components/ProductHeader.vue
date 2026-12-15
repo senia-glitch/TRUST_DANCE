@@ -1,5 +1,5 @@
 <script setup>
-import BrandLogo from './BrandLogo.vue'
+import { asset } from '../lib/asset.js'
 import ThemeToggle from './ThemeToggle.vue'
 import { useRouter } from 'vue-router'
 import { notify } from '../lib/ui'
@@ -30,7 +30,7 @@ const saveLabels = { saved: 'Изменения сохранены', saving: 'С
 
 <template>
   <header class="product-header" :class="{ 'product-header--studio': props.studio }">
-    <RouterLink class="product-brand" to="/app" aria-label="Trust Dance — личный кабинет"><BrandLogo small /></RouterLink>
+    <RouterLink class="product-brand" to="/app" aria-label="Trust Dance — личный кабинет"><img class="product-brand__image" :src="asset('/images/brand-lockup.webp')" alt="Trust Dance" /></RouterLink>
     <div class="product-header__context">
       <span class="demo-status" :title="saveLabels[workspace.saveState]"><i></i> {{ props.studio ? saveLabels[workspace.saveState] : 'Рабочее пространство' }}</span>
       <template v-if="props.studio"><span class="product-header__divider">/</span><strong>{{ props.projectName }}</strong></template>

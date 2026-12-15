@@ -1,7 +1,3 @@
-<script setup>
-import BrandLogo from './BrandLogo.vue'
-</script>
-
 <template>
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -41,7 +37,7 @@ import BrandLogo from './BrandLogo.vue'
     </div>
     <div class="site-footer__bottom">
       <span>г. Иркутск</span>
-      <RouterLink class="footer-wordmark" to="/" aria-label="Trust Dance — главная"><BrandLogo small /></RouterLink>
+      <RouterLink class="footer-wordmark" to="/">Trust Dance</RouterLink>
       <span class="footer-copy">© Trust Dance, 2026</span>
     </div>
   </footer>
