@@ -19,7 +19,7 @@ export const team = [
     photos: [{ src: asset('/images/team-arseniy.webp'), focus: 'center 30%' }],
   },
   {
-    name: 'Каролина Катунева',
+    name: 'Каролина Катунцева',
     role: 'UI / UX-дизайнер',
     text: 'Создаёт интерфейс и дизайн-систему, опираясь на опыт танцевального коллектива. Внутреннее сердце проекта: вкладывает душу в каждую деталь.',
     photos: [{ src: asset('/images/team-karolina.webp'), focus: 'center 28%' }],
